@@ -1,9 +1,11 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { Download } from "lucide-react"
-import { certifications, degree, person, roles, socials, stack } from "@/lib/site"
+import { certifications, degree, person, roles, socials, stack, work } from "@/lib/site"
 
 export const metadata: Metadata = { title: "Resume | Benedict Frimpong Boateng" }
+
+const RESUME_PROJECTS = ["cravebox", "shoptally", "studyflow", "ai-test-case-generator"]
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 const label = (v: string) => (v === "present" || /^\d{4}$/.test(v) ? v : `${MONTHS[Number(v.split("-")[1]) - 1]} ${v.split("-")[0]}`)
@@ -66,7 +68,53 @@ export default function ResumePage() {
       <div className="wrap pb-10">
         <Block id="r-experience" title="experience">
           <ul>
-            {ordered.map((r) => (
+            {ordered.filter((r) => r.kind === "work").map((r) => (
+              <Row key={r.id} title={r.company} sub={r.role} dates={r.start === r.end ? label(r.start) : `${label(r.start)} to ${label(r.end)}`}>
+                {(r.summary || r.bullets) && (
+                  <>
+                    {r.summary && <p>{r.summary}</p>}
+                    {r.bullets && (
+                      <ul className="mt-2 space-y-1.5">
+                        {r.bullets.map((b) => (
+                          <li key={b} className="flex gap-2">
+                            <span className="text-route" aria-hidden="true">
+                              *
+                            </span>
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </>
+                )}
+              </Row>
+            ))}
+          </ul>
+        </Block>
+
+        <Block id="r-projects" title="selected projects">
+          <ul>
+            {RESUME_PROJECTS.map((slug) => work.find((w) => w.slug === slug)).map(
+              (w) =>
+                w && (
+                  <Row key={w.slug} title={w.title} sub={w.hook}>
+                    <p>{w.tags.join(", ")}</p>
+                    <p className="mt-2 flex flex-wrap gap-x-5">
+                      {w.links.map((l) => (
+                        <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center font-medium">
+                          {l.label}
+                        </a>
+                      ))}
+                    </p>
+                  </Row>
+                ),
+            )}
+          </ul>
+        </Block>
+
+        <Block id="r-volunteer" title="volunteering and leadership">
+          <ul>
+            {ordered.filter((r) => r.kind !== "work").map((r) => (
               <Row key={r.id} title={r.company} sub={r.role} dates={r.start === r.end ? label(r.start) : `${label(r.start)} to ${label(r.end)}`}>
                 {(r.summary || r.bullets) && (
                   <>

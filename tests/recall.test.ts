@@ -2,6 +2,14 @@ import { describe, expect, it } from "vitest"
 import { corpus } from "../lib/recall/corpus"
 import { evaluate, QUESTIONS } from "../lib/recall/eval"
 import { buildIndex, highlight, search, stem, tokenize } from "../lib/recall/search"
+import { work } from "../lib/site"
+
+describe("claims on the project card", () => {
+  it("states the real number of evaluation questions", () => {
+    const card = work.find((w) => w.slug === "recall")
+    expect(card?.outcome).toContain(`${QUESTIONS.length} test questions`)
+  })
+})
 
 describe("text handling", () => {
   it("stems regular and irregular forms to the same word", () => {

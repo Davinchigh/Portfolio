@@ -162,11 +162,11 @@ export const work: Work[] = [
     hook: "stock, sales and mobile money reconciliation for small shops.",
     problem: "a shop can take dozens of momo payments a day, and owners check them against their sales by hand, so short payments and forgotten sales slip through.",
     role: "built a react and typescript app on a fastapi rest api with mysql: sales that can never oversell, a forgiving momo statement reader and a matcher that pairs every payment with a sale.",
-    outcome: "flags missing, short, duplicate and unexplained payments in plain language. 39 api tests run against mysql in github actions, and the whole stack starts with one docker compose command.",
+    outcome: "flags missing, short, duplicate and unexplained payments in plain language. 45 backend tests run in github actions with a real mysql service, and the whole stack starts with one docker compose command.",
     tags: ["react", "typescript", "fastapi", "mysql", "docker", "ci"],
     image: "/images/shoptally.webp",
     imageAlt: "ShopTally reconciliation screen comparing recorded MoMo sales with the statement, listing a wrong amount, a missing payment and an unrecorded payment",
-    links: [{ label: "code", href: "https://github.com/Davinchigh/shoptally" }],
+    links: [{ label: "try the demo shop", href: "https://shoptally.vercel.app" }, { label: "code", href: "https://github.com/Davinchigh/shoptally" }],
   },
   {
     slug: "studyflow",
@@ -237,7 +237,7 @@ export const work: Work[] = [
     hook: "ask this portfolio a question and get the passage that answers it, with its source.",
     problem: "a portfolio makes the reader hunt. a recruiter with one question, such as 'has he led a team?', should not have to scroll for it.",
     role: "built the retrieval half of a rag system from scratch: a bm25 index over everything on this site, with stemming, synonyms and title weighting, plus an evaluation set that scores it.",
-    outcome: "answers from this site's own content, in your browser. its page shows a live score on 32 test questions, recomputed on every build with the misses listed, and 9 tests cover the ranking.",
+    outcome: "answers from this site's own content, in your browser. its page shows a live score on 35 test questions, recomputed on every build with the misses listed, and 9 tests cover the ranking.",
     tags: ["typescript", "information retrieval", "bm25", "evaluation"],
     image: "/images/recall.webp",
     imageAlt: "Recall search page: the question 'has he led a team?' with the matching passage from the CodeRaccoon role highlighted, its source link, and the evaluation scores below",
@@ -298,12 +298,12 @@ export const work: Work[] = [
   },
   {
     slug: "lizab-house-of-fashion",
-    org: "family business, brand and website",
+    org: "family business, brand and website, in progress",
     title: "Lizab House of Fashion",
     hook: "the brand and a three.js website for my mom's fashion house, where a silk scarf carries you through the collection.",
     problem: "a tailor's best work lives in photos on a phone. customers had no way to browse pieces, check stock or book a fitting without calling.",
     role: "designed the brand and built the site in next.js with a three.js silk scarf, a shop with live stock from supabase, a staff studio, and esi: an ai sales assistant that answers by chat through n8n and by voice through livekit and gemini live.",
-    outcome: "live as a preview with sample pieces while her real photos come in. every channel shares one back office, so a phone order shows up in the studio straight away.",
+    outcome: "in progress. live as a preview with sample pieces while her real photos come in. every channel shares one back office, so a phone order shows up in the studio straight away.",
     tags: ["next.js", "three.js", "supabase", "n8n", "voice ai", "branding"],
     image: "/images/lizab.webp",
     imageAlt: "Lizab House of Fashion home page: a model in a black blazer holding a gold silk scarf in front of the word LIZAB in large gold letters",
@@ -579,8 +579,8 @@ const shippedCount =
 
 export const stats = [
   { value: new Date().getFullYear() - 2022, suffix: "+", label: "years building things" },
-  { value: shippedCount, suffix: "", label: "projects shipped" },
-  { value: certificateCount, suffix: "", label: "certificates earned" },
+  { value: shippedCount, suffix: "", label: "projects and designs" },
+  { value: certificateCount, suffix: "", label: "certificates and awards" },
   { value: roles.length, suffix: "", label: "roles, internships and volunteer posts" },
 ]
 
@@ -615,7 +615,7 @@ export const road = [
 /** For recruiters: the skills to scan for, each backed by a project on the page. */
 export const coreSkills = [
   "LLM apps with Claude and the Anthropic API",
-  "Retrieval and evaluation (RAG)",
+  "Retrieval and evaluation (keyword search)",
   "Workflow automation and agents (n8n, MCP)",
   "TypeScript, React and Next.js",
   "Python and FastAPI",

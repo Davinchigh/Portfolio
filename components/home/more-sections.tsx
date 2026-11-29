@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { CertificateViewer } from "@/components/home/certificate-viewer"
 import { ArrowUpRight } from "lucide-react"
-import { HandNote } from "@/components/site/hand-note"
 import { FadeImage } from "@/components/site/fade-image"
 import { Tilt } from "@/components/site/motion"
 import { Section } from "@/components/site/section"
@@ -77,12 +76,7 @@ export function Stack() {
       id="stack"
       eyebrow="stack"
       title="tools i reach for"
-      intro="everything here shows up in a project on this page. hover or tab to any of them to see it in its own colours."
-      aside={
-        <HandNote arrow="down-left" className="hidden -rotate-3 text-xl md:inline-flex">
-          claude does a lot of heavy lifting
-        </HandNote>
-      }
+      intro="tools from my projects, work and study. hover or tab to any of them to see it in its own colours."
     >
       <BrandGradients />
       <div className="stagger grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
