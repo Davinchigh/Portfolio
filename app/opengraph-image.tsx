@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 
-export const alt = "Benedict Frimpong Boateng, AI engineer and software developer in Accra"
+export const alt = "Benedict Frimpong Boateng, software developer for AI and automation in Accra"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -25,7 +25,7 @@ export default function OpenGraphImage() {
           <div style={{ fontSize: 26, letterSpacing: 6, textTransform: "uppercase", color: "#57534e" }}>accra, ghana</div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 124, fontWeight: 700, letterSpacing: -5, lineHeight: 1 }}>hi, i&apos;m benedict.</div>
-            <div style={{ fontSize: 40, color: "#44403c", marginTop: 28 }}>ai engineer and software developer</div>
+            <div style={{ fontSize: 40, color: "#44403c", marginTop: 28 }}>software developer, ai and automation</div>
           </div>
           <div style={{ display: "flex", alignItems: "center", fontSize: 28, color: "#57534e" }}>
             <span>work · projects · resume</span>

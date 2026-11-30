@@ -96,7 +96,7 @@ export function Hero() {
             <div className="lg:grid lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)] lg:items-center lg:gap-12">
               <div>
                 <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-                  ai engineer and software developer in accra. this site is the road that got me here, from a statistics
+                  software developer in accra, working on ai and automation. this site is the road that got me here, from a statistics
                   class in legon to building with ai.
                 </p>
                 <Fork />
@@ -114,7 +114,7 @@ export function Hero() {
                   {company ? <>hi, {company} team.</> : "hi, glad you stopped by."}
                 </h1>
                 <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-                  i&apos;m benedict, an ai engineer and software developer in accra. i build with claude, test things properly
+                  i&apos;m benedict, a software developer in accra working on ai and automation. i build with claude, test things properly
                   and ship fast. proof first, then the road behind it.
                 </p>
                 <div className="mt-5">

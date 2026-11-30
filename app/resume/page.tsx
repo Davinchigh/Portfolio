@@ -156,7 +156,7 @@ export default function ResumePage() {
             ))}
           </ul>
           <p className="mt-6 max-w-[36em] text-sm leading-relaxed text-muted-foreground">
-            Also: software, AI and UI/UX testing, instructional design, data analysis and visualisation, SQL and data warehousing,
+            Also: software, AI and UI/UX testing, instructional design, data analysis and visualisation, SQL,
             team leadership, public speaking and cybersecurity fundamentals.
           </p>
         </Block>

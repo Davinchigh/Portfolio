@@ -14,7 +14,7 @@ const STARTERS = ["what does he do?", "show me his best project", "has he led a 
 const REWRITE: [RegExp, string][] = [
   [/best (project|work)|proudest|favourite project|most impressive/i, "bakery ordering site 3d cake builder cravebox"],
   [/(available|hire|hiring|open to work|looking for)/i, "contact availability open to full time freelance"],
-  [/(what does he do|who is|about him|about you|tell me about)/i, "ai engineer prompt engineer software developer accra"],
+  [/(what does he do|who is|about him|about you|tell me about)/i, "software developer ai automation accra"],
   [/(with ai|ai projects|llm|claude)/i, "built assistant workflow automation classifier test plan claude api voice"],
   [/(do|did|work|worked|role) (at|for|with) /i, "role experience job"],
   [/(stud(y|ied)|university|degree|education|school|college)/i, "studied statistics computer science university of ghana legon"],
