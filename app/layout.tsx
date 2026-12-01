@@ -11,9 +11,9 @@ import { Ambient } from "@/components/site/ambient"
 import { ThemeProvider } from "@/components/theme-provider"
 import { VisitorProvider } from "@/lib/visitor"
 
-const title = "Benedict Frimpong Boateng | Software developer, AI and automation"
+const title = "Benedict Frimpong Boateng | Software developer and AI engineer"
 const description =
-  "Software developer in Accra, Ghana, working on AI and automation. I build with Claude, test things properly and ship fast. Open to full time and freelance work."
+  "Software developer and AI engineer in Accra, Ghana. I build with Claude, test things properly and ship fast. Open to full time and freelance work."
 
 // Absolute URLs for link previews: the production domain on Vercel, or a local one when building elsewhere.
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")

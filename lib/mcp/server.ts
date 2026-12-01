@@ -160,7 +160,7 @@ export function handle(message: unknown, origin: string): JsonRpcResponse | null
         capabilities: { tools: { listChanged: false } },
         serverInfo: SERVER_INFO,
         instructions:
-          "Tools for answering questions about Benedict Frimpong Boateng, a software developer in Accra working on AI and automation. Start with search_portfolio; use get_project for detail. Everything comes from his portfolio site, with source links.",
+          "Tools for answering questions about Benedict Frimpong Boateng, a software developer and AI engineer in Accra. Start with search_portfolio; use get_project for detail. Everything comes from his portfolio site, with source links.",
       })
     }
     case "ping":
