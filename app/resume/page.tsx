@@ -12,7 +12,7 @@ const label = (v: string) => (v === "present" || /^\d{4}$/.test(v) ? v : `${MONT
 const sortKey = (v: string) => (v === "present" ? "9999" : v)
 
 const education = [
-  { title: degree.school, detail: degree.detail, dates: degree.dates },
+  { title: degree.school, detail: degree.detail, dates: degree.dates, coursework: degree.coursework },
   { title: "Brandenburg University of Applied Sciences", detail: "End-to-End Business Processes with SAP S/4HANA Cloud (IEE2E)", dates: "june 2026" },
   { title: "Claude Academy by Anthropic", detail: "Certifications in Claude Code, MCP and AI fluency", dates: "sept 2026 to present" },
   { title: "ALX", detail: "AI Starter Kit", dates: "apr to may 2025" },
@@ -141,7 +141,18 @@ export default function ResumePage() {
         <Block id="r-education" title="education">
           <ul>
             {education.map((e) => (
-              <Row key={e.title} title={e.title} sub={e.detail} dates={e.dates} />
+              <Row key={e.title} title={e.title} sub={e.detail} dates={e.dates}>
+                {"coursework" in e && e.coursework && (
+                  <dl className="space-y-2">
+                    {e.coursework.map((c) => (
+                      <div key={c.area}>
+                        <dt className="font-medium text-foreground">{c.area}</dt>
+                        <dd>{c.courses}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </Row>
             ))}
           </ul>
         </Block>

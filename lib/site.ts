@@ -124,7 +124,17 @@ export const roles: Role[] = [
 
 // ---------- Education ----------
 
-export const degree = { school: "University of Ghana, Legon", detail: "BSc Statistics with Computer Science", dates: "2022 to 2026" }
+export const degree = {
+  school: "University of Ghana, Legon",
+  detail: "BSc Statistics with Computer Science",
+  dates: "2022 to 2026",
+  coursework: [
+    { area: "computing", courses: "Programming; Data Structures and Algorithms I and II; Database Fundamentals; Computer Networks; Mobile Application Development; Human-Computer Interaction; Digital and Logic Systems Design" },
+    { area: "statistics and data", courses: "Data Mining; Regression Analysis; Applied Time Series Analysis; Bayesian Statistics; Statistical Inference I and II; Multivariate Distributions; Design of Experiments; Sampling Theory and Survey Methods; Biostatistics" },
+    { area: "mathematics", courses: "Calculus; Linear Algebra" },
+    { area: "programming languages taught", courses: "Python, Java and C++" },
+  ],
+}
 
 // ---------- Selected work ----------
 
