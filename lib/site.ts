@@ -562,9 +562,9 @@ export const certifications: { issuer: string; year: string; items: string[]; gr
     },
   },
   { issuer: "Udemy", group: "professional", year: "2025", items: ["Prompt Engineering"] },
-  { issuer: "CodeRaccoon", group: "professional", year: "2025", items: ["Course Creation"] },
-  { issuer: "SoloLearn", group: "professional", year: "2022", items: ["Front-End Development Fundamentals"] },
-  { issuer: "Ambylon", group: "other", year: "2025", items: ["German A1 and A2"] },
+  { issuer: "CodeRaccoon", group: "professional", year: "2026", items: ["Course Creation"] },
+  { issuer: "SoloLearn", group: "professional", year: "2022", items: ["HTML", "CSS", "JavaScript"] },
+  { issuer: "AMBYLON Craft", group: "other", year: "2025", items: ["German A1 and A2"] },
   {
     issuer: "ALX Ghana", group: "professional",
     year: "2025",

@@ -32,7 +32,7 @@ export const QUESTIONS: { question: string; expect: string[] }[] = [
   { question: "tell me about the card game", expect: ["work:zero", "side:zero-an-original-card-game"] },
   { question: "what certificates does he have from Anthropic?", expect: ["cert:claude-academy-by-anthropic"] },
   { question: "prompt engineering certification", expect: ["cert:udemy", "cert:alx-ghana", "role:coderaccoon", "cert:claude-academy-by-anthropic"] },
-  { question: "does he speak German?", expect: ["cert:ambylon", "cert:ahk-german-industry-and-commerce-in-ghana"] },
+  { question: "does he speak German?", expect: ["cert:ambylon-craft", "cert:ahk-german-industry-and-commerce-in-ghana"] },
   { question: "which design tools does he use?", expect: ["stack:sap-learning-and-design"] },
   { question: "what languages and frameworks does he build with?", expect: ["stack:languages-and-frontend"] },
   { question: "apps I can try right now", expect: ["build:masterclass", "build:promptmastery", "build:the-climb"] },
