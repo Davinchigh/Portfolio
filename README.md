@@ -29,3 +29,7 @@ pnpm build
 ## Privacy
 
 The home page globe uses the approximate city that the host derives from a visitor's connection. It is not stored. See the [privacy page](https://benedict-frimpong-boateng.vercel.app/privacy).
+
+---
+
+Built by [Benedict Frimpong Boateng](https://benedict-frimpong-boateng.vercel.app), with AI coding assistants (Claude Code) helping with parts of the implementation and review. Design decisions, testing and verification are mine.
