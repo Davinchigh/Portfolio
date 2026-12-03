@@ -240,7 +240,7 @@ export const work: Work[] = [
     hook: "ask this portfolio a question and get the passage that answers it, with its source.",
     problem: "a portfolio makes the reader hunt. a recruiter with one question, such as 'has he led a team?', should not have to scroll for it.",
     role: "built the retrieval half of a rag system from scratch: a bm25 index over everything on this site, with stemming, synonyms and title weighting, plus an evaluation set that scores it.",
-    outcome: "answers from this site's own content, in your browser. its page shows a live score on 35 test questions, recomputed on every build with the misses listed, and 9 tests cover the ranking.",
+    outcome: "answers from this site's own content, in your browser. its page shows a live score on 35 test questions, recomputed on every build with the misses listed, and 10 tests cover the ranking and the score.",
     tags: ["typescript", "information retrieval", "bm25", "evaluation"],
     image: "/images/recall.webp",
     imageAlt: "Recall search page: the question 'has he led a team?' with the matching passage from the CodeRaccoon role highlighted, its source link, and the evaluation scores below",

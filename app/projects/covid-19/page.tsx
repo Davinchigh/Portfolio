@@ -14,18 +14,12 @@ export const metadata: Metadata = {
 const REPO = "https://github.com/Davinchigh/Time-Series-Analysis-of-COVID-19-Cases-Using-Holt-Winters-and-Autoregressive-Models-For-Ghana-"
 const FILES = `${REPO}/blob/main`
 
-const commands = `git clone ${REPO}.git covid-ghana
+const commands = (activate: string, python: string) => `git clone ${REPO}.git covid-ghana
 cd covid-ghana
-python -m venv .venv
-
-# windows. on macos or linux: source .venv/bin/activate
-.venv\\Scripts\\activate
+${python} -m venv .venv
+${activate}
 pip install -r requirements.txt
-
-# the tests
 python -m pytest
-
-# the whole pipeline. add --download for fresh WHO data
 python -m src.run`
 
 const sources = [
@@ -86,10 +80,10 @@ export default function CovidPage() {
 
       <section className="mt-24" aria-labelledby="verdict">
         <h2 id="verdict" className="max-w-3xl text-balance text-3xl sm:text-[2.6rem] sm:leading-[1.05]">
-          the best model beat &ldquo;same as last week&rdquo; by {gain}%
+          the best model&apos;s average miss was {gain}% smaller than &ldquo;same as last week&rdquo;
         </h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-          that is a small win, and it is the finding. ghana&apos;s cases came in a few steep waves and have been close to zero since 2023, so trends and yearly seasons
+          that is close to a tie. on squared error the two are level ({best.metrics.all.rmse} against {covid.models[0].metrics.all.rmse}), and on percentage error the baseline is ahead ({covid.models[0].metrics.all.mape}% against {best.metrics.all.mape}%). ghana&apos;s cases came in a few steep waves and have been close to zero since 2023, so trends and yearly seasons
           had little to hold on to. adding a trend made the 2022 forecasts far worse.
         </p>
         <div className="mt-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Model comparison table">
@@ -151,10 +145,16 @@ export default function CovidPage() {
           take it and check it
         </h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-          every number above comes from files you can open. with python 3.11, these commands run the tests and rebuild the results.
+          every number above comes from files you can open. with python 3.11 installed, these commands run the tests, then rebuild every result and chart. add --download to the last one for fresh WHO data.
         </p>
         <div className="mt-6">
-          <CopyBlock text={commands} label="Commands to run the project" />
+          <CopyBlock
+            label="Commands to run the project"
+            versions={[
+              { name: "windows", text: commands(".venv\\Scripts\\activate", "py -3.11") },
+              { name: "macos or linux", text: commands("source .venv/bin/activate", "python3.11") },
+            ]}
+          />
         </div>
         <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
           {sources.map((s) => (

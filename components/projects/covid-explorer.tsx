@@ -50,7 +50,7 @@ export function CovidExplorer() {
       setPlaying(false)
       return
     }
-    const t = setTimeout(() => setFold((f) => Math.min(f + 1, LAST)), 700)
+    const t = setTimeout(() => setFold((f) => Math.min(f + 1, LAST)), 500)
     return () => clearTimeout(t)
   }, [playing, fold])
 

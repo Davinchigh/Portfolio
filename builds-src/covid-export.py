@@ -28,7 +28,7 @@ for name, g in cv.groupby("model", sort=False):
         "mean": g["mean"].round(1).tolist(),
         "lo": g["lo"].round(1).tolist(),
         "hi": g["hi"].round(1).tolist(),
-        "metrics": {k: {"mae": round(float(row(s).MAE), 1), "rmse": round(float(row(s).RMSE), 1), "coverage": round(float(row(s).PI95_coverage_pct), 1)}
+        "metrics": {k: {"mae": round(float(row(s).MAE), 1), "rmse": round(float(row(s).RMSE), 1), "mape": round(float(row(s).MAPE_nonzero_pct), 1), "coverage": round(float(row(s).PI95_coverage_pct), 1)}
                     for k, s in {"all": "all", "wave": "wave", "post": "post"}.items()},
     })
 
