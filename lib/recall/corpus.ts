@@ -9,7 +9,7 @@ const when = (value: string) => {
 }
 
 /** For text that continues a sentence. */
-const lower = (s: string) => s[0].toLowerCase() + s.slice(1)
+const lower = (s: string) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s)
 
 /** Everything on the site, as short passages. Built from the same data the pages render, so it cannot go stale. */
 export function corpus(): Doc[] {
@@ -92,8 +92,8 @@ export function corpus(): Doc[] {
     docs.push({
       id: `stack:${group.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
       kind: "tools",
-      title: `Tools for ${group.label}`,
-      text: `Tools Benedict uses for ${group.label}: ${group.tools.map((t) => t.name).join(", ")}.`,
+      title: `Tools for ${lower(group.label)}`,
+      text: `Tools Benedict uses for ${lower(group.label)}: ${group.tools.map((t) => t.name).join(", ")}.`,
       href: "/#stack",
     })
   }

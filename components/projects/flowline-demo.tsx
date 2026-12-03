@@ -53,7 +53,7 @@ function Output({ id, value }: { id: string; value: unknown }) {
       <div className="space-y-2">
         {p.scores.slice(0, 3).map((s) => (
           <div key={s.label} className="flex items-center gap-3">
-            <span className="w-20 text-foreground">{s.label}</span>
+            <span className="inline-block w-20 text-foreground first-letter:uppercase">{s.label}</span>
             <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
               <span className="block h-full rounded-full bg-route transition-[width] duration-700" style={{ width: `${Math.max(2, s.probability * 100)}%` }} />
             </span>
@@ -254,7 +254,7 @@ export function FlowlineDemo() {
                   </span>
                   <span className="meta flex shrink-0 flex-col items-end gap-1 pt-0.5">
                     {time && <span className="tabular-nums">{time}</span>}
-                    {(record?.attempts ?? 0) > 1 && <span className="rounded-full border border-route/50 px-2 text-route">attempt {record!.attempts}</span>}
+                    {(record?.attempts ?? 0) > 1 && <span className="rounded-full border border-route/50 px-2 text-route">Attempt {record!.attempts}</span>}
                     {status === "skipped" && <span>Skipped</span>}
                   </span>
                 </button>

@@ -294,7 +294,7 @@ export function Globe() {
             role="img"
             aria-label={`A dotted globe marking ${home.city}${visitor ? ` and ${visitor.city}` : ""}. Drag to spin it.`}
             className="h-full w-full cursor-grab opacity-0 transition-opacity duration-1000 active:cursor-grabbing motion-reduce:transition-none"
-            style={{ contain: "Layout paint size", touchAction: "Pan-y" }}
+            style={{ contain: "layout paint size", touchAction: "pan-y" }}
             onPointerDown={(e) => {
               pointer.current = e.clientX
               target.current = null

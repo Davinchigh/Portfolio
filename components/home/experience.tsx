@@ -181,7 +181,7 @@ function TimelineView() {
                       className={`absolute inset-y-0 flex cursor-pointer items-center whitespace-nowrap rounded-md px-2 text-sm transition-colors ${
                         isHovered ? "text-foreground underline decoration-route/60 underline-offset-4" : "text-muted-foreground"
                       }`}
-                      style={labelOnLeft ? { right: `${100 - left}%` } : { left: `Calc(${left + width}% + 4px)` }}
+                      style={labelOnLeft ? { right: `${100 - left}%` } : { left: `calc(${left + width}% + 4px)` }}
                     >
                       {r.company}
                     </span>
