@@ -127,9 +127,9 @@ export function WorkWheel({ items, fallback }: { items: WorkItem[]; fallback: Re
               <p className="mt-2 text-muted-foreground">{item.hook}</p>
               <dl className="mt-5 space-y-3 text-sm">
                 {[
-                  ["problem", item.problem],
-                  ["what i did", item.role],
-                  ["result", item.outcome],
+                  ["Problem", item.problem],
+                  ["What I did", item.role],
+                  ["Result", item.outcome],
                 ].map(([term, text]) => (
                   <div key={term} className={term === "result" ? "" : "wheel-detail"}>
                     <dt className="eyebrow">{term}</dt>

@@ -10,8 +10,8 @@ import { classifierModel, invoiceIntake, supportTriage } from "@/lib/flowline/wo
 type Kind = "support" | "invoice"
 
 const KINDS: { id: Kind; label: string; samples: { label: string; text: string }[]; hint: string }[] = [
-  { id: "support", label: "support inbox", samples: SAMPLE_MESSAGES, hint: "paste any customer message, or pick one" },
-  { id: "invoice", label: "invoice intake", samples: SAMPLE_INVOICES, hint: "edit the numbers and watch the check catch it" },
+  { id: "support", label: "Support inbox", samples: SAMPLE_MESSAGES, hint: "Paste any customer message, or pick one" },
+  { id: "invoice", label: "Invoice intake", samples: SAMPLE_INVOICES, hint: "Edit the numbers and watch the check catch it" },
 ]
 
 const ms = (n: number) => (n < 1000 ? `${Math.round(n)} ms` : `${(n / 1000).toFixed(1)} s`)
@@ -60,7 +60,7 @@ function Output({ id, value }: { id: string; value: unknown }) {
             <span className="w-10 text-right tabular-nums">{Math.round(s.probability * 100)}%</span>
           </div>
         ))}
-        {p.evidence.length > 0 && <p>because of: {p.evidence.join(", ")}</p>}
+        {p.evidence.length > 0 && <p>Because of: {p.evidence.join(", ")}</p>}
       </div>
     )
   }
@@ -68,7 +68,7 @@ function Output({ id, value }: { id: string; value: unknown }) {
     const d = value as { to: string; body: string }
     return (
       <div>
-        <p>to: {d.to}</p>
+        <p>To: {d.to}</p>
         <p className="mt-2 whitespace-pre-line font-sans text-sm leading-relaxed text-foreground">{d.body}</p>
       </div>
     )
@@ -153,10 +153,10 @@ export function FlowlineDemo() {
   const live = Object.keys(records).length > 0
   const summary =
     state === "running"
-      ? "running"
+      ? "Running"
       : state === "idle"
-        ? "ready"
-        : `${state === "succeeded" ? "finished" : "stopped"} in ${ms(elapsed)}`
+        ? "Ready"
+        : `${state === "succeeded" ? "Finished" : "Stopped"} in ${ms(elapsed)}`
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -180,7 +180,7 @@ export function FlowlineDemo() {
         </div>
 
         <label htmlFor="flow-input" className="eyebrow mt-6 block">
-          input
+          Input
         </label>
         <textarea
           id="flow-input"
@@ -211,11 +211,11 @@ export function FlowlineDemo() {
 
         <button type="button" onClick={() => run(text)} disabled={state === "running"} className="pill-button mt-6 disabled:opacity-60">
           {state === "running" ? <RotateCw className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
-          {state === "running" ? "running" : "run the workflow"}
+          {state === "running" ? "Running" : "Run the workflow"}
         </button>
 
         <p className="meta mt-6 leading-relaxed">
-          runs in your browser. nothing you type is sent anywhere. the classifier was trained on {classifierModel.examples} labelled messages
+          Runs in your browser. Nothing you type is sent anywhere. The classifier was trained on {classifierModel.examples} labelled messages
           and gets {heldOut} of {HELD_OUT.length} held-out ones right.
         </p>
       </div>
@@ -255,13 +255,13 @@ export function FlowlineDemo() {
                   <span className="meta flex shrink-0 flex-col items-end gap-1 pt-0.5">
                     {time && <span className="tabular-nums">{time}</span>}
                     {(record?.attempts ?? 0) > 1 && <span className="rounded-full border border-route/50 px-2 text-route">attempt {record!.attempts}</span>}
-                    {status === "skipped" && <span>skipped</span>}
+                    {status === "skipped" && <span>Skipped</span>}
                   </span>
                 </button>
                 <div className="fold" data-open={isOpen && canOpen ? "" : undefined} inert={!(isOpen && canOpen)}>
                   <div>
                     <div className="mb-2 ml-9 rounded-xl border bg-background p-3 font-mono text-xs leading-relaxed text-muted-foreground">
-                      {retries[id] && <p className="mb-2 text-route">first try: {retries[id]}. retried and recovered.</p>}
+                      {retries[id] && <p className="mb-2 text-route">First try: {retries[id]}. Retried and recovered.</p>}
                       {detail ? <p className={status === "failed" ? "text-destructive" : ""}>{detail}</p> : record?.output !== undefined ? <Output id={id} value={record.output} /> : null}
                     </div>
                   </div>
@@ -272,7 +272,7 @@ export function FlowlineDemo() {
         </ol>
 
         <details className="mt-4 border-t pt-4">
-          <summary className="meta cursor-pointer select-none py-1 hover:text-foreground">event log ({log.length})</summary>
+          <summary className="meta cursor-pointer select-none py-1 hover:text-foreground">Event log ({log.length})</summary>
           <ol className="mt-2 max-h-56 space-y-1 overflow-auto font-mono text-xs text-muted-foreground">
             {log.map((line, i) => (
               <li key={i} className="flex gap-3">

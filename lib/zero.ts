@@ -5,11 +5,11 @@
 export type Tag = "psychology" | "information" | "power" | "punishment" | "chaos"
 
 export const zeroStats = [
-  { value: "7", label: "max players" },
-  { value: "12", label: "laws" },
-  { value: "6", label: "special cards" },
-  { value: "4", label: "wild types" },
-  { value: "3", label: "token tiers" },
+  { value: "7", label: "Max players" },
+  { value: "12", label: "Laws" },
+  { value: "6", label: "Special cards" },
+  { value: "4", label: "Wild types" },
+  { value: "3", label: "Token tiers" },
 ]
 
 export const philosophy =
@@ -22,7 +22,7 @@ export const philosophy =
 export const phases: { title: string; tag: string; rules: { n: string; name: string; line: string; tag: Tag }[] }[] = [
   {
     title: "Setup",
-    tag: "before the first card",
+    tag: "Before the first card",
     rules: [
       { n: "01", name: "The Silent Auction", line: "What you give up at the start comes back to haunt you.", tag: "psychology" },
       { n: "02", name: "The Seating Tribunal", line: "Where you sit is earned, not random.", tag: "information" },
@@ -31,7 +31,7 @@ export const phases: { title: string; tag: string; rules: { n: string; name: str
   },
   {
     title: "Core laws",
-    tag: "during play",
+    tag: "During play",
     rules: [
       { n: "04", name: "The Debt Clause", line: "Every favour creates a debt, and debts get called in at the worst moment.", tag: "psychology" },
       { n: "05", name: "The Silence Tax", line: "Talking out of turn costs you. One player is exempt.", tag: "punishment" },
@@ -43,7 +43,7 @@ export const phases: { title: string; tag: string; rules: { n: string; name: str
   },
   {
     title: "Victory",
-    tag: "how it ends",
+    tag: "How it ends",
     rules: [
       { n: "10", name: "Standard Victory", line: "Empty your hand, and don't forget to say the word.", tag: "power" },
       { n: "11", name: "The Phantom Victory", line: "A secret path to winning that plays out across sessions.", tag: "information" },
@@ -72,10 +72,10 @@ export const wilds: ZeroCard[] = [
 ]
 
 export const suits = [
-  { name: "Crimson", subtitle: "the crimson directive", color: "#c0392b" },
-  { name: "Cold", subtitle: "the cold calculation", color: "#3498db" },
-  { name: "Silent", subtitle: "the patient accumulation", color: "#2ecc71" },
-  { name: "Gilded", subtitle: "the gilded distraction", color: "#f1c40f" },
+  { name: "Crimson", subtitle: "The crimson directive", color: "#c0392b" },
+  { name: "Cold", subtitle: "The cold calculation", color: "#3498db" },
+  { name: "Silent", subtitle: "The patient accumulation", color: "#2ecc71" },
+  { name: "Gilded", subtitle: "The gilded distraction", color: "#f1c40f" },
 ]
 
 export const tokenTiers = [
@@ -84,4 +84,4 @@ export const tokenTiers = [
   { name: "Crimson", tier: "III", value: 5, image: "/images/zero/token-crimson.webp" },
 ]
 
-export const madeWith = ["game design", "rules writing", "brand identity", "web design", "claude code", "vercel"]
+export const madeWith = ["Game design", "Rules writing", "Brand identity", "Web design", "Claude Code", "Vercel"]

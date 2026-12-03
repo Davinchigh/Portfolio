@@ -24,27 +24,27 @@ python -m src.run`
 
 const sources = [
   {
-    title: "the data",
+    title: "The data",
     links: [
-      { label: "ghana's daily file from WHO", href: `${FILES}/data/who_ghana_daily.csv` },
-      { label: "what each column means, and its gaps", href: `${FILES}/data/README.md` },
-      { label: "the WHO dashboard it came from", href: "https://data.who.int/dashboards/covid19/data" },
+      { label: "Ghana's daily file from WHO", href: `${FILES}/data/who_ghana_daily.csv` },
+      { label: "What each column means, and its gaps", href: `${FILES}/data/README.md` },
+      { label: "The WHO dashboard it came from", href: "https://data.who.int/dashboards/covid19/data" },
     ],
   },
   {
-    title: "the results",
+    title: "The results",
     links: [
-      { label: "error and coverage for every model", href: `${FILES}/results/metrics.csv` },
-      { label: `all ${covid.folds} forecasts, week by week`, href: `${FILES}/results/cv_forecasts.csv` },
-      { label: "the latest four-week forecast", href: `${FILES}/results/final_forecast_28d.csv` },
+      { label: "Error and coverage for every model", href: `${FILES}/results/metrics.csv` },
+      { label: `All ${covid.folds} forecasts, week by week`, href: `${FILES}/results/cv_forecasts.csv` },
+      { label: "The latest four-week forecast", href: `${FILES}/results/final_forecast_28d.csv` },
     ],
   },
   {
-    title: "the code",
+    title: "The code",
     links: [
-      { label: "the models", href: `${FILES}/src/models.py` },
-      { label: "the tests", href: `${FILES}/tests/test_pipeline.py` },
-      { label: "test runs on github actions", href: `${REPO}/actions` },
+      { label: "The models", href: `${FILES}/src/models.py` },
+      { label: "The tests", href: `${FILES}/tests/test_pipeline.py` },
+      { label: "Test runs on GitHub Actions", href: `${REPO}/actions` },
     ],
   },
 ]
@@ -57,41 +57,41 @@ export default function CovidPage() {
 
   const method: [string, string][] = [
     [
-      "weekly, not daily",
-      "WHO's file leaves most later days blank, then the cases arrive in a lump. adding them up into weeks that end on sunday removes that pattern and keeps the total unchanged.",
+      "Weekly, not daily",
+      "WHO's file leaves most later days blank, then the cases arrive in a lump. Adding them up into weeks that end on Sunday removes that pattern and keeps the total unchanged.",
     ],
-    ["a log scale", "the models are fitted on log(1 + cases), so one large wave doesn't drown out everything else. forecasts are turned back into cases and never go below zero."],
+    ["A log scale", "The models are fitted on log(1 + cases), so one large wave doesn't drown out everything else. Forecasts are turned back into cases and never go below zero."],
     [
-      "stationarity tests",
-      `the log series is not stationary: ADF can't reject a unit root (p = ${level.ADF_p.toFixed(2)}) and KPSS rejects stationarity. the change from week to week passes both tests.`,
+      "Stationarity tests",
+      `The log series is not stationary: ADF can't reject a unit root (p = ${level.ADF_p.toFixed(2)}) and KPSS rejects stationarity. The change from week to week passes both tests.`,
     ],
-    ["no peeking", `${covid.folds} forecasts. each was fitted only on the weeks before it, then scored on the next ${covid.horizon}.`],
-    ["what it can't do", "it sees reported cases and nothing else. testing levels, variants and vaccination aren't in the data, so it can't see a wave before the numbers start to move."],
+    ["No peeking", `${covid.folds} forecasts. Each was fitted only on the weeks before it, then scored on the next ${covid.horizon}.`],
+    ["What it can't do", "It sees reported cases and nothing else. Testing levels, variants and vaccination aren't in the data, so it can't see a wave before the numbers start to move."],
   ]
 
   return (
     <ProjectPage
-      eyebrow="final year project, university of ghana"
-      title="four weeks ahead"
-      intro="how far ahead could you have seen ghana's covid-19 waves coming? pick a week, see a forecast made only from the data before it, then see what was reported."
+      eyebrow="Final year project, University of Ghana"
+      title="Four weeks ahead"
+      intro="How far ahead could you have seen Ghana's COVID-19 waves coming? Pick a week, see a forecast made only from the data before it, then see what was reported."
       code={REPO}
     >
       <CovidExplorer />
 
       <section className="mt-24" aria-labelledby="verdict">
         <h2 id="verdict" className="max-w-3xl text-balance text-3xl sm:text-[2.6rem] sm:leading-[1.05]">
-          the best model&apos;s average miss was {gain}% smaller than &ldquo;same as last week&rdquo;
+          The best model&apos;s average miss was {gain}% smaller than &ldquo;same as last week&rdquo;
         </h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-          that is close to a tie. on squared error the two are level ({best.metrics.all.rmse} against {covid.models[0].metrics.all.rmse}), and on percentage error the baseline is ahead ({covid.models[0].metrics.all.mape}% against {best.metrics.all.mape}%). ghana&apos;s cases came in a few steep waves and have been close to zero since 2023, so trends and yearly seasons
-          had little to hold on to. adding a trend made the 2022 forecasts far worse.
+          That is close to a tie. On squared error the two are level ({best.metrics.all.rmse} against {covid.models[0].metrics.all.rmse}), and on percentage error the baseline is ahead ({covid.models[0].metrics.all.mape}% against {best.metrics.all.mape}%). Ghana&apos;s cases came in a few steep waves and have been close to zero since 2023, so trends and yearly seasons
+          had little to hold on to. Adding a trend made the 2022 forecasts far worse.
         </p>
         <div className="mt-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Model comparison table">
           <table className="w-full min-w-[42rem] text-left tabular-nums">
-            <caption className="pb-3 text-left text-sm text-subtle">average miss, in cases a week, over {covid.folds} forecasts. lower is better.</caption>
+            <caption className="pb-3 text-left text-sm text-subtle">Average miss, in cases a week, over {covid.folds} forecasts. Lower is better.</caption>
             <thead className="text-sm text-subtle">
               <tr className="border-y align-bottom">
-                {["model", "all weeks", "2022", "2023 onwards", "weeks inside the 95% range"].map((h, i) => (
+                {["Model", "All weeks", "2022", "2023 onwards", "Weeks inside the 95% range"].map((h, i) => (
                   <th key={h} scope="col" className={`py-3 font-normal ${i ? "pl-4 text-right" : ""}`}>
                     {h}
                   </th>
@@ -119,7 +119,7 @@ export default function CovidPage() {
 
       <section className="mt-24" aria-labelledby="own">
         <h2 id="own" className="text-3xl sm:text-[2.6rem] sm:leading-[1.05]">
-          run your own back-test
+          Run your own back-test
         </h2>
         <div className="mt-8">
           <OwnBacktest />
@@ -128,7 +128,7 @@ export default function CovidPage() {
 
       <section className="mt-24" aria-labelledby="method">
         <h2 id="method" className="text-3xl sm:text-[2.6rem] sm:leading-[1.05]">
-          how it was done
+          How it was done
         </h2>
         <dl className="mt-8 divide-y border-y">
           {method.map(([term, text]) => (
@@ -142,17 +142,17 @@ export default function CovidPage() {
 
       <section className="mt-24" aria-labelledby="take">
         <h2 id="take" className="text-3xl sm:text-[2.6rem] sm:leading-[1.05]">
-          take it and check it
+          Take it and check it
         </h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-          every number above comes from files you can open. with python 3.11 installed, these commands run the tests, then rebuild every result and chart. add --download to the last one for fresh WHO data.
+          Every number above comes from files you can open. With Python 3.11 installed, these commands run the tests, then rebuild every result and chart. Add --download to the last one for fresh WHO data.
         </p>
         <div className="mt-6">
           <CopyBlock
             label="Commands to run the project"
             versions={[
-              { name: "windows", text: commands(".venv\\Scripts\\activate", "py -3.11") },
-              { name: "macos or linux", text: commands("source .venv/bin/activate", "python3.11") },
+              { name: "Windows", text: commands(".venv\\Scripts\\activate", "py -3.11") },
+              { name: "macOS or Linux", text: commands("source .venv/bin/activate", "python3.11") },
             ]}
           />
         </div>
@@ -176,8 +176,8 @@ export default function CovidPage() {
           ))}
         </div>
         <p className="mt-10 max-w-2xl text-sm leading-relaxed text-subtle">
-          data: WHO COVID-19 Dashboard, weeks ending {weekLabel(0)} to {weekLabel(covid.weekly.length - 1)}, downloaded 2 december 2026. i rebuilt the pipeline in december
-          2026 with help from ai coding assistants, and this page shows its results at commit{" "}
+          Data: WHO COVID-19 Dashboard, weeks ending {weekLabel(0)} to {weekLabel(covid.weekly.length - 1)}, downloaded 2 December 2026. I rebuilt the pipeline in December
+          2026 with help from AI coding assistants, and this page shows its results at commit{" "}
           <a className="link" href={`${REPO}/tree/${covid.commit}`} target="_blank" rel="noopener noreferrer">
             {covid.commit.slice(0, 7)}
           </a>

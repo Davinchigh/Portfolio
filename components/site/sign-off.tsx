@@ -6,7 +6,7 @@ import { LogoMark } from "@/components/site/logo"
 /** The page's last word: a big "let's build." that rises letter by letter when the footer comes into view. */
 export function SignOff() {
   const ref = useRef<HTMLParagraphElement>(null)
-  const word = "let's build"
+  const word = "Let's build"
 
   // Plays every time the footer scrolls into view: it resets once the word has left the screen entirely.
   useEffect(() => {
@@ -28,10 +28,10 @@ export function SignOff() {
     <div className="wrap pt-16">
       <div className="flex items-center gap-3">
         <LogoMark className="h-7 w-7" />
-        <p className="meta">thanks for walking the road.</p>
+        <p className="meta">Thanks for walking the road.</p>
       </div>
       <p ref={ref} className="sign-off mt-6">
-        <span className="sr-only">let&apos;s build.</span>
+        <span className="sr-only">Let&apos;s build.</span>
         {[...word, "."].map((ch, i) => (
           <span key={i} aria-hidden="true" className={ch === "." ? "sign-dot" : undefined} style={{ "--i": i } as CSSProperties}>
             {ch === " " ? " " : ch}

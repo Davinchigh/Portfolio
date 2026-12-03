@@ -1,12 +1,15 @@
 import { builds, certifications, designs, lessons, person, road, roles, stack, ventures, work } from "@/lib/site"
 import type { Doc } from "./search"
 
-const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 const when = (value: string) => {
   if (value === "present" || /^\d{4}$/.test(value)) return value
   const [y, m] = value.split("-")
   return `${MONTHS[Number(m) - 1]} ${y}`
 }
+
+/** For text that continues a sentence. */
+const lower = (s: string) => s[0].toLowerCase() + s.slice(1)
 
 /** Everything on the site, as short passages. Built from the same data the pages render, so it cannot go stale. */
 export function corpus(): Doc[] {
@@ -15,14 +18,14 @@ export function corpus(): Doc[] {
       id: "about",
       kind: "about",
       title: `${person.fullName}, ${person.role}`,
-      text: `${person.fullName} is an ${person.role} based in ${person.location}. ${person.bio} Benedict is ${person.status}, remote or in Accra.`,
+      text: `${person.fullName} is a ${lower(person.role)} based in ${person.location}. ${person.bio} Benedict is ${lower(person.status)}, remote or in Accra.`,
       href: "/",
     },
     {
       id: "contact",
       kind: "contact",
-      title: "contact and availability",
-      text: `Email ${person.email}. ${person.fullName} is ${person.status} and can start right away. The CV can be downloaded from the resume page.`,
+      title: "Contact and availability",
+      text: `Email ${person.email}. ${person.fullName} is ${lower(person.status)} and can start right away. The CV can be downloaded from the resume page.`,
       href: "/#contact",
     },
   ]
@@ -30,7 +33,7 @@ export function corpus(): Doc[] {
   docs.push({
     id: "road",
     kind: "education and the road so far",
-    title: "education and the road so far",
+    title: "Education and the road so far",
     text: `Benedict is completing a BSc in Statistics with Computer Science at the University of Ghana, Legon (2022 to 2027, expected). ${road.map((r) => `${r.year}, ${r.place}: ${r.line}.`).join(" ")}`,
     href: "/",
   })
@@ -87,16 +90,16 @@ export function corpus(): Doc[] {
 
   for (const group of stack) {
     docs.push({
-      id: `stack:${group.label.replace(/[^a-z0-9]+/g, "-")}`,
+      id: `stack:${group.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
       kind: "tools",
-      title: `tools for ${group.label}`,
+      title: `Tools for ${group.label}`,
       text: `Tools Benedict uses for ${group.label}: ${group.tools.map((t) => t.name).join(", ")}.`,
       href: "/#stack",
     })
   }
 
   for (const l of lessons) {
-    docs.push({ id: `lesson:${l.title.replace(/[^a-z0-9]+/g, "-")}`, kind: "lesson", title: l.title, text: `${l.title}. ${l.line}`, href: "/#lessons" })
+    docs.push({ id: `lesson:${l.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, kind: "lesson", title: l.title, text: `${l.title}. ${l.line}`, href: "/#lessons" })
   }
 
   return docs

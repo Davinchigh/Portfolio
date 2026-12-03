@@ -15,11 +15,11 @@ export const metadata: Metadata = {
 }
 
 const tagLabel: Record<Tag, string> = {
-  psychology: "psychology",
-  information: "information",
-  power: "power",
-  punishment: "punishment",
-  chaos: "chaos",
+  psychology: "Psychology",
+  information: "Information",
+  power: "Power",
+  punishment: "Punishment",
+  chaos: "Chaos",
 }
 
 function Card({ card, size = "md" }: { card: ZeroCard; size?: "md" | "sm" }) {
@@ -45,14 +45,14 @@ export default function ZeroPage() {
     <main className="zero">
       <div className="wrap pt-24 sm:pt-28">
         <Link href="/projects" className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> all projects
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All projects
         </Link>
       </div>
 
       {/* Hero */}
       <header className="zero-hero">
         <img src="/images/zero/zero-mark.webp" alt="" aria-hidden="true" className="zero-hero-art" />
-        <p className="zero-eyebrow">an original card game · designed by benedict frimpong boateng · 2026</p>
+        <p className="zero-eyebrow">An original card game · designed by Benedict Frimpong Boateng · 2026</p>
         <h1 className="zero-title">ZERO</h1>
         <p className="zero-sub">The Architect&apos;s Edition, a game of controlled chaos</p>
         <div className="zero-divider" aria-hidden="true">
@@ -78,9 +78,9 @@ export default function ZeroPage() {
       <section className="wrap py-16" aria-labelledby="zero-about">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
-            <p className="eyebrow">the project</p>
+            <p className="eyebrow">The project</p>
             <h2 id="zero-about" className="mt-3 text-3xl">
-              what i made
+              What I made
             </h2>
           </div>
           <div className="space-y-4 text-muted-foreground md:col-span-8">
@@ -111,9 +111,9 @@ export default function ZeroPage() {
 
       {/* Rules */}
       <section className="wrap py-20" aria-labelledby="zero-rules">
-        <p className="eyebrow">the ruleset</p>
+        <p className="eyebrow">The ruleset</p>
         <h2 id="zero-rules" className="mt-3 text-3xl sm:text-4xl">
-          twelve laws
+          Twelve laws
         </h2>
         <p className="mt-3 max-w-xl text-muted-foreground">
           Twelve laws sit on top of a classic four-colour deck. Here&apos;s what each one does to the table. The full rulebook comes
@@ -149,9 +149,9 @@ export default function ZeroPage() {
 
       {/* Special cards */}
       <section className="wrap py-10" aria-labelledby="zero-specials">
-        <p className="eyebrow">the Ω arsenal</p>
+        <p className="eyebrow">The Ω arsenal</p>
         <h2 id="zero-specials" className="mt-3 text-3xl sm:text-4xl">
-          six new cards
+          Six new cards
         </h2>
         <p className="mt-3 max-w-xl text-muted-foreground">Two of each are shuffled into the deck.</p>
         <div className="zero-card-grid mt-10">
@@ -163,9 +163,9 @@ export default function ZeroPage() {
 
       {/* Deck */}
       <section className="wrap py-20" aria-labelledby="zero-deck">
-        <p className="eyebrow">the deck</p>
+        <p className="eyebrow">The deck</p>
         <h2 id="zero-deck" className="mt-3 text-3xl sm:text-4xl">
-          the full system
+          The full system
         </h2>
         <div className="mt-10 grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -196,7 +196,7 @@ export default function ZeroPage() {
                   <img src={t.image} alt={`${t.name} influence token, worth ${t.value}`} loading="lazy" className="mx-auto w-full max-w-[120px]" />
                   <p className="mt-2 text-sm font-medium">{t.name}</p>
                   <p className="meta">
-                    tier {t.tier}, worth {t.value}
+                    Tier {t.tier}, worth {t.value}
                   </p>
                 </li>
               ))}
@@ -246,7 +246,7 @@ export default function ZeroPage() {
         <p className="mt-10 text-center text-sm text-muted-foreground">
           Want the full rules, a playtest, or to publish or stock ZERO?{" "}
           <Link href="/#contact" className="link text-foreground">
-            get in touch
+            Get in touch
           </Link>
           .
         </p>

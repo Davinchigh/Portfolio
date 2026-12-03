@@ -8,7 +8,7 @@ import { buildIndex, search, type Hit } from "@/lib/recall/search"
 
 type Turn = { from: "you" | "guide"; text: string; hits?: Hit[] }
 
-const STARTERS = ["what does he do?", "show me his best project", "has he led a team?", "what has he built with ai?", "is he available to hire?"]
+const STARTERS = ["What does he do?", "Show me his best project", "Has he led a team?", "What has he built with AI?", "Is he available to hire?"]
 
 /** Phrases a visitor might use that the search should read as something more specific. */
 const REWRITE: [RegExp, string][] = [
@@ -24,7 +24,7 @@ function answer(hits: Hit[], question: string): Turn {
   if (hits.length === 0)
     return {
       from: "guide",
-      text: "i couldn't find that on this site. try asking about a project, a role, a tool or a certificate, or reach him through the contact section.",
+      text: "I couldn't find that on this site. Try asking about a project, a role, a tool or a certificate, or reach him through the contact section.",
     }
   const [top] = hits
   // For a project or a role, lead with what it is; otherwise with the sentence that matches best.
@@ -88,7 +88,7 @@ export function Guide() {
         className="guide-fab fixed bottom-5 right-5 z-40 inline-flex h-12 items-center gap-2 rounded-full pl-2 pr-4 text-sm font-medium"
       >
         <Sparkles className="ml-2 h-4 w-4 text-route" aria-hidden="true" />
-        {open ? "close" : "ask about me"}
+        {open ? "Close" : "Ask about me"}
       </button>
 
       <div
@@ -103,8 +103,8 @@ export function Guide() {
           <div className="flex items-center gap-2.5">
             <Sparkles className="h-4 w-4 text-route" aria-hidden="true" />
             <div>
-              <p className="text-sm font-medium">ask about me</p>
-              <p className="meta">answers come from this site, with the source</p>
+              <p className="text-sm font-medium">Ask about me</p>
+              <p className="meta">Answers come from this site, with the source</p>
             </div>
           </div>
           <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-accent">
@@ -116,7 +116,7 @@ export function Guide() {
           {turns.length === 0 && (
             <div>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                hi, i'm the guide to this site. ask me anything about benedict's work, experience, tools or certificates.
+                Hi, I'm the guide to this site. Ask me anything about Benedict's work, experience, tools or certificates.
               </p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {STARTERS.map((s) => (
@@ -146,7 +146,7 @@ export function Guide() {
                           onClick={() => setOpen(false)}
                           className="group inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
                         >
-                          <span className="meta">{j === 0 ? "source" : "also"}</span>
+                          <span className="meta">{j === 0 ? "Source" : "Also"}</span>
                           <span className="underline-offset-2 group-hover:underline">{h.doc.title}</span>
                           <ArrowRight className="h-3 w-3" aria-hidden="true" />
                         </Link>
@@ -174,7 +174,7 @@ export function Guide() {
             ref={input}
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="ask a question"
+            placeholder="Ask a question"
             autoComplete="off"
             className="h-11 flex-1 rounded-full border bg-background px-4 text-sm outline-none focus-visible:ring-2 focus-visible:ring-amber"
           />

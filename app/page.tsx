@@ -34,12 +34,12 @@ export default function Home() {
             work: (
               <Section
                 id="work"
-                eyebrow={<ForMode recruiter="the proof" explorer="what i made along the way" />}
-                title={<ForMode recruiter="work i've shipped" explorer="things i've built" />}
-                intro="what the problem was, what i did, and how it turned out."
+                eyebrow={<ForMode recruiter="The proof" explorer="What I made along the way" />}
+                title={<ForMode recruiter="Work I've shipped" explorer="Things I've built" />}
+                intro="What the problem was, what I did, and how it turned out."
                 aside={
                   <Link href="/projects" className="link inline-flex min-h-11 items-center text-sm">
-                    all projects
+                    All projects
                   </Link>
                 }
               >
@@ -50,10 +50,10 @@ export default function Home() {
                   ))}
                 />
                 <div className="border-t pt-10">
-                  <p className="eyebrow">more work</p>
-                  <p className="mt-2 text-sm text-muted-foreground">hover to pause, open any one for the full story.</p>
+                  <p className="eyebrow">More work</p>
+                  <p className="mt-2 text-sm text-muted-foreground">Hover to pause, open any one for the full story.</p>
                   <div className="mt-4">
-                    <Marquee label="more work" seconds={70}>
+                    <Marquee label="More work" seconds={70}>
                       {work.slice(FEATURED).map((item) => (
                         <MarqueeCard key={item.slug} item={item} />
                       ))}

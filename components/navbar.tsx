@@ -12,8 +12,8 @@ import { Wordmark } from "@/components/site/logo"
 function ViewSwitch({ className = "" }: { className?: string }) {
   const { mode, setMode } = useVisitor()
   const views = [
-    { mode: "recruiter" as const, label: "hiring" },
-    { mode: "explorer" as const, label: "exploring" },
+    { mode: "recruiter" as const, label: "Hiring" },
+    { mode: "explorer" as const, label: "Exploring" },
   ]
   return (
     <div role="group" aria-label="View the site as" className={`relative grid grid-cols-2 rounded-full border bg-card p-0.5 ${className}`}>
@@ -42,11 +42,11 @@ function ViewSwitch({ className = "" }: { className?: string }) {
 }
 
 const links = [
-  { label: "work", href: "/#work" },
-  { label: "experience", href: "/#experience" },
-  { label: "projects", href: "/projects" },
-  { label: "resume", href: "/resume" },
-  { label: "contact", href: "/#contact" },
+  { label: "Work", href: "/#work" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Projects", href: "/projects" },
+  { label: "Resume", href: "/resume" },
+  { label: "Contact", href: "/#contact" },
 ]
 
 export default function Navbar() {
@@ -114,7 +114,7 @@ export default function Navbar() {
           <i />
         </span>
       <nav className="flex h-14 items-center justify-between pl-3 pr-2 sm:pl-4" aria-label="Main">
-        <Link href="/" className="logo-link inline-flex min-h-11 items-center gap-2.5 font-display text-lg font-bold tracking-tight" aria-label="bfb, Benedict Frimpong Boateng, home">
+        <Link href="/" className="logo-link inline-flex min-h-11 items-center gap-2.5 font-display text-lg font-bold tracking-tight" aria-label="Bfb, Benedict Frimpong Boateng, home">
           <Wordmark />
         </Link>
 
@@ -160,7 +160,7 @@ export default function Navbar() {
           <div className="border-t border-foreground/10">
             {pathname === "/" && (
               <div className="flex items-center justify-between px-4 pt-4">
-                <span className="text-sm text-muted-foreground">view the site as</span>
+                <span className="text-sm text-muted-foreground">View the site as</span>
                 <ViewSwitch />
               </div>
             )}

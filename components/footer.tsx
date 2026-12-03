@@ -15,21 +15,21 @@ export default function Footer() {
           {socials.map((s) => (
             <li key={s.label}>
               <a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center px-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
-                {s.label.toLowerCase()}
+                {s.label}
               </a>
             </li>
           ))}
           <li>
             <a href={`mailto:${person.email}`} className="inline-flex min-h-11 items-center px-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
-              email
+              Email
             </a>
           </li>
         </ul>
       </div>
       <p className="wrap meta flex flex-wrap items-center gap-x-2 pb-24 sm:pb-6">
-        <span>built in accra with next.js and claude.</span>
+        <span>Built in Accra with Next.js and Claude.</span>
         <Link href="/privacy" className="link inline-flex min-h-11 items-center hover:text-foreground">
-          privacy
+          Privacy
         </Link>
       </p>
     </footer>

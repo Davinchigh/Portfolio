@@ -17,7 +17,7 @@ export function Clock({ className = "" }: { className?: string }) {
 
   return (
     <span className={className}>
-      <time suppressHydrationWarning>{time ?? "--:--"}</time> gmt
+      <time suppressHydrationWarning>{time ?? "--:--"}</time> GMT
     </span>
   )
 }

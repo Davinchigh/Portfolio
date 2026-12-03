@@ -19,9 +19,9 @@ export function CaseStudy({ item, index, headingLevel = "h3" }: { item: WorkItem
 
         <dl className="mt-6 space-y-4 text-sm">
           {[
-            ["problem", item.problem],
-            ["what i did", item.role],
-            ["result", item.outcome],
+            ["Problem", item.problem],
+            ["What I did", item.role],
+            ["Result", item.outcome],
           ].map(([term, text]) => (
             <div key={term}>
               <dt className="eyebrow">{term}</dt>

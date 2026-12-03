@@ -5,7 +5,7 @@ import { Pause, Play } from "lucide-react"
 import { backtest, covid, foldForecast, foldStart, weekDate, weekLabel } from "@/lib/covid/backtest"
 
 const CHOICES = [1, 4, 0] // holt-winters level, autoregression, baseline
-const SUBJECT: Record<number, string> = { 0: "repeating last week", 1: "holt-winters", 4: "autoregression" }
+const SUBJECT: Record<number, string> = { 0: "repeating last week", 1: "Holt-Winters", 4: "autoregression" }
 const OPENING_FOLD = 5 // 15 May 2022: the week before a wave the model did not see coming
 const LOOKBACK = 16
 const LAST = covid.folds - 1
@@ -72,7 +72,7 @@ export function CovidExplorer() {
         className="min-h-[9rem] max-w-3xl text-2xl leading-snug tracking-[-0.02em] text-muted-foreground sm:min-h-[5.5rem] sm:text-[1.9rem]"
         aria-live={playing ? "off" : "polite"}
       >
-        on {weekLabel(origin - 1)}, {SUBJECT[model]} pointed to <span className="text-route">{n(expected)} cases</span> over the next four weeks. ghana
+        On {weekLabel(origin - 1)}, {SUBJECT[model]} pointed to <span className="text-route">{n(expected)} cases</span> over the next four weeks. Ghana
         reported <span className="text-foreground">{n(happened)}</span>.
       </p>
 
@@ -82,7 +82,7 @@ export function CovidExplorer() {
           <label key={m} className="group inline-flex min-h-11 cursor-pointer items-center text-sm">
             <input type="radio" name="covid-model" checked={model === m} onChange={() => setModel(m)} className="peer sr-only" />
             <span className="border-b-2 border-transparent pb-1 text-muted-foreground transition-colors group-hover:text-foreground peer-checked:border-route peer-checked:text-foreground peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-amber">
-              {SUBJECT[m]}
+              {SUBJECT[m][0].toUpperCase() + SUBJECT[m].slice(1)}
             </span>
           </label>
         ))}
@@ -103,18 +103,18 @@ export function CovidExplorer() {
           className="ghost-button"
         >
           {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
-          {playing ? "pause" : `play all ${covid.folds} forecasts`}
+          {playing ? "Pause" : `Play all ${covid.folds} forecasts`}
         </button>
-        <p className="text-sm text-muted-foreground">or drag the marker to stand in another week.</p>
+        <p className="text-sm text-muted-foreground">Or drag the marker to stand in another week.</p>
       </div>
 
       <details className="mt-4 text-sm">
-        <summary className="link flex min-h-11 w-fit cursor-pointer items-center">see these four weeks as a table</summary>
+        <summary className="link flex min-h-11 w-fit cursor-pointer items-center">See these four weeks as a table</summary>
         <div className="overflow-x-auto">
           <table className="mt-2 w-full min-w-[30rem] max-w-2xl text-left tabular-nums">
             <thead className="text-subtle">
               <tr className="border-b">
-                {["week ending", "forecast", "95% range", "reported"].map((h) => (
+                {["Week ending", "Forecast", "95% range", "Reported"].map((h) => (
                   <th key={h} scope="col" className="py-2 pr-4 font-normal">
                     {h}
                   </th>
@@ -157,20 +157,20 @@ function Readout({ week, weeks, inside }: { week: number | null; weeks: Week[]; 
             <svg width="10" height="12" aria-hidden="true">
               <rect width="10" height="12" rx="1.5" fill={PAST} />
             </svg>
-            reported before
+            Reported before
           </span>
           <span className="inline-flex items-center gap-2">
             <svg width="10" height="12" aria-hidden="true">
               <rect x=".75" y=".75" width="8.5" height="10.5" rx="1.5" className="fill-none stroke-foreground" strokeWidth="1.5" />
             </svg>
-            what happened next
+            What happened next
           </span>
           <span className="inline-flex items-center gap-2">
             <svg width="22" height="12" aria-hidden="true">
               <rect width="22" height="12" className="fill-route/20" />
               <path d="M0 6H22" className="stroke-route" strokeWidth="2" />
             </svg>
-            forecast and 95% range
+            Forecast and 95% range
           </span>
           <span className="text-foreground sm:ml-auto">{inside} of 4 weeks landed inside the range</span>
         </>
@@ -252,11 +252,11 @@ function FocusChart({ weeks, origin, hover, onHover }: { weeks: Week[]; origin: 
         <path d={line("mean")} fill="none" className="stroke-route" strokeWidth={2.5} strokeLinejoin="round" />
         <line x1={edge(0)} x2={edge(0)} y1={8} y2={base} className="stroke-foreground" />
         <text x={edge(0) - 8} y={18} textAnchor="end" className="fill-foreground text-[12px]">
-          what it knew
+          What it knew
         </text>
         {highest > top && !narrow && (
           <text x={edge(0) - 108} y={18} textAnchor="end" className="fill-subtle text-[12px]">
-            the range is cut off here, it runs to {n(highest)}
+            The range is cut off here, it runs to {n(highest)}
           </text>
         )}
         <line x1={pad.left} x2={width - pad.right} y1={base} y2={base} className="stroke-input" />
@@ -295,7 +295,7 @@ function Timeline({ fold, onMove }: { fold: number; onMove: (fold: number) => vo
   return (
     <div className="mt-2 border-t pt-3">
       <label htmlFor={id} className="text-sm text-muted-foreground">
-        every week since january 2020. forecasts start in 2022, after two years to learn from.
+        Every week since January 2020. Forecasts start in 2022, after two years to learn from.
       </label>
       <div ref={ref} className="relative mt-1">
         <svg width="100%" height={H} viewBox={`0 0 ${width} ${H}`} aria-hidden="true" className="block overflow-visible">
@@ -350,10 +350,10 @@ export function OwnBacktest() {
     <div className="grid gap-x-14 gap-y-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <div>
         <label htmlFor={id} className="block text-xl tracking-[-0.015em]">
-          how much should the latest week count?
+          How much should the latest week count?
         </label>
         <p className="mt-2 leading-relaxed text-muted-foreground">
-          at 100% the model believes only last week. lower down, it leans on everything before it. move the dial and all {covid.folds} forecasts are made and scored
+          At 100% the model believes only last week. Lower down, it leans on everything before it. Move the dial and all {covid.folds} forecasts are made and scored
           again, here in your browser.
         </p>
         <input
@@ -367,7 +367,7 @@ export function OwnBacktest() {
           className="covid-dial mt-6 h-11 w-full cursor-pointer"
         />
         <p className="mt-3 text-2xl leading-snug tracking-[-0.02em]" aria-live="polite">
-          at {alpha}%, it misses by <span className="text-route">{mine.toFixed(1)} cases</span> in an average week
+          At {alpha}%, it misses by <span className="text-route">{mine.toFixed(1)} cases</span> in an average week
           <span className="text-muted-foreground">
             {alpha === 100
               ? ", which is the baseline itself."
@@ -388,7 +388,7 @@ export function OwnBacktest() {
         >
           <line x1={pad.left} x2={width - pad.right} y1={y(naive)} y2={y(naive)} className="stroke-foreground/50" />
           <text x={width - pad.right} y={y(naive) - 8} textAnchor="end" className="fill-muted-foreground text-[12px]">
-            repeating last week, {naive}
+            Repeating last week, {naive}
           </text>
           <path d={curve.map((c, i) => `${i ? "L" : "M"}${x(c.a).toFixed(1)} ${y(c.mae).toFixed(1)}`).join("")} fill="none" className="stroke-route" strokeWidth={2} />
           <line x1={x(alpha)} x2={x(alpha)} y1={y(mine)} y2={H - pad.bottom} className="stroke-route/50" />
@@ -401,10 +401,10 @@ export function OwnBacktest() {
           ))}
         </svg>
         <p className="mt-3 leading-relaxed text-muted-foreground">
-          <span className="text-foreground">don&apos;t trust the dip.</span> {best.a}% scores {best.mae.toFixed(1)}, well under the published {published}, but it was
-          found by looking at the answers. the published model had to choose its setting before each forecast, from the past alone.
+          <span className="text-foreground">Don&apos;t trust the dip.</span> {best.a}% scores {best.mae.toFixed(1)}, well under the published {published}, but it was
+          found by looking at the answers. The published model had to choose its setting before each forecast, from the past alone.
         </p>
-        <p className="mt-2 text-sm text-subtle">lower is better. the vertical scale runs from {lo} to {hi}.</p>
+        <p className="mt-2 text-sm text-subtle">Lower is better. The vertical scale runs from {lo} to {hi}.</p>
       </div>
     </div>
   )

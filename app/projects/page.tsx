@@ -9,10 +9,10 @@ export default function ProjectsPage() {
   return (
     <main>
       <header className="wrap pb-6 pt-32 sm:pt-40">
-        <p className="eyebrow">projects</p>
-        <h1 className="mt-4 text-5xl tracking-[-0.05em] sm:text-6xl">everything i&apos;ve shipped</h1>
+        <p className="eyebrow">Projects</p>
+        <h1 className="mt-4 text-5xl tracking-[-0.05em] sm:text-6xl">Everything I&apos;ve shipped</h1>
         <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-          builds, analysis, designs and side projects. more gets added as i ship it.
+          Builds, analysis, designs and side projects. More gets added as I ship it.
         </p>
       </header>
 

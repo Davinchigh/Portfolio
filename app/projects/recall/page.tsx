@@ -17,9 +17,9 @@ export default function RecallPage() {
 
   return (
     <ProjectPage
-      eyebrow="project, search and evaluation"
-      title="recall"
-      intro="ask this portfolio a question and get the passage that answers it, with its source. it is the retrieval half of a rag system, built from scratch, with no language model: every answer is text that exists on this site."
+      eyebrow="Project, search and evaluation"
+      title="Recall"
+      intro="Ask this portfolio a question and get the passage that answers it, with its source. It is the retrieval half of a RAG system, built from scratch, with no language model: every answer is text that exists on this site."
       code="https://github.com/Davinchigh/Portfolio/tree/main/lib/recall"
     >
       <section className="mt-12" aria-label="Live demo">
@@ -27,20 +27,20 @@ export default function RecallPage() {
       </section>
 
       <section className="mt-20" aria-labelledby="score-title">
-        <p className="eyebrow">how well does it work</p>
+        <p className="eyebrow">How well does it work</p>
         <h2 id="score-title" className="mt-3 text-3xl sm:text-[2.6rem] sm:leading-[1.05]">
-          measured, not claimed
+          Measured, not claimed
         </h2>
         <p className="mt-3 max-w-xl text-muted-foreground">
-          {score.questions} questions a visitor might ask, each with the passage that should answer it. the score is recomputed every time the
+          {score.questions} questions a visitor might ask, each with the passage that should answer it. The score is recomputed every time the
           site is built.
         </p>
         <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 border-y py-10 sm:grid-cols-4">
           {[
-            { value: percent(score.top1), label: `right answer first (${score.top1} of ${score.questions})` },
-            { value: percent(score.top3), label: `right answer in the top three (${score.top3} of ${score.questions})` },
-            { value: score.mrr.toFixed(2), label: "mean reciprocal rank, where 1.00 is perfect" },
-            { value: String(docs.length), label: "passages indexed from this site" },
+            { value: percent(score.top1), label: `Right answer first (${score.top1} of ${score.questions})` },
+            { value: percent(score.top3), label: `Right answer in the top three (${score.top3} of ${score.questions})` },
+            { value: score.mrr.toFixed(2), label: "Mean reciprocal rank, where 1.00 is perfect" },
+            { value: String(docs.length), label: "Passages indexed from this site" },
           ].map((s) => (
             <div key={s.label}>
               <dd className="text-4xl font-medium tabular-nums tracking-tight sm:text-5xl">{s.value}</dd>
@@ -50,7 +50,7 @@ export default function RecallPage() {
         </dl>
         {score.misses.length > 0 && (
           <div className="mt-8 max-w-2xl">
-            <p className="eyebrow">where it still gets it wrong</p>
+            <p className="eyebrow">Where it still gets it wrong</p>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               {score.misses.map((m) => (
                 <li key={m.question}>
@@ -65,16 +65,16 @@ export default function RecallPage() {
       <Notes
         items={[
           {
-            title: "ranking with bm25",
-            body: "each passage is scored by how often it uses your words, how rare those words are across the site, and how long the passage is. words in a title count three times.",
+            title: "Ranking with BM25",
+            body: "Each passage is scored by how often it uses your words, how rare those words are across the site, and how long the passage is. Words in a title count three times.",
           },
           {
-            title: "matching how people ask",
-            body: "a small stemmer makes 'tested' find 'testing', and a synonym table lets 'managed people' reach 'led a team'. typed words always outweigh their synonyms.",
+            title: "Matching how people ask",
+            body: "A small stemmer makes 'tested' find 'testing', and a synonym table lets 'managed people' reach 'led a team'. Typed words always outweigh their synonyms.",
           },
           {
-            title: "an evaluation set keeps it honest",
-            body: "every change to the ranking is checked against the same questions. two fixes came straight from its misses: indexing each project's context, and teaching the stemmer irregular verbs.",
+            title: "An evaluation set keeps it honest",
+            body: "Every change to the ranking is checked against the same questions. Two fixes came straight from its misses: indexing each project's context, and teaching the stemmer irregular verbs.",
           },
         ]}
       />

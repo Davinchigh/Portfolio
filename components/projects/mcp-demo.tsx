@@ -43,7 +43,7 @@ export function McpDemo() {
   const send = async () => {
     setBusy(true)
     try {
-      const res = await fetch("/api/mcp", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" }, body: JSON.stringify(request) })
+      const res = await fetch("/api/mcp", { method: "POST", headers: { "Content-Type": "application/json", Accept: "Application/json, text/event-stream" }, body: JSON.stringify(request) })
       const data = await res.json()
       // tools/call repeats the data as text for older clients; show the structured copy to keep it readable.
       if (data?.result?.structuredContent) data.result.content = [{ type: "text", text: "(same data as structuredContent)" }]
@@ -58,13 +58,13 @@ export function McpDemo() {
   return (
     <div className="grid gap-10">
       <div>
-        <h2 className="text-lg">connect it</h2>
-        <p className="mt-1 text-sm text-muted-foreground">in claude code:</p>
+        <h2 className="text-lg">Connect it</h2>
+        <p className="mt-1 text-sm text-muted-foreground">In Claude Code:</p>
         <div className="mt-2">
           <CopyLine text={`claude mcp add --transport http bfb ${origin}/api/mcp`} />
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
-          in claude desktop or claude.ai, add a custom connector with this url. any other mcp client works too.
+          In Claude Desktop or Claude.ai, add a custom connector with this URL. Any other MCP client works too.
         </p>
         <div className="mt-2">
           <CopyLine text={`${origin}/api/mcp`} />
@@ -72,8 +72,8 @@ export function McpDemo() {
       </div>
 
       <div className="rounded-2xl border bg-card p-5 sm:p-6">
-        <h2 className="text-lg">try it here</h2>
-        <p className="mt-1 text-sm text-muted-foreground">pick a message, send it, and see exactly what an ai client gets back.</p>
+        <h2 className="text-lg">Try it here</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Pick a message, send it, and see exactly what an AI client gets back.</p>
         <ul className="mt-4 flex flex-wrap gap-2">
           {EXAMPLES.map((e, i) => (
             <li key={e.label}>
@@ -93,16 +93,16 @@ export function McpDemo() {
         </ul>
         <div className="mt-5 grid gap-4 lg:grid-cols-2">
           <div className="min-w-0">
-            <p className="eyebrow">request</p>
+            <p className="eyebrow">Request</p>
             <pre className="mt-2 max-h-80 overflow-auto rounded-xl border bg-background p-4 font-mono text-[12px] leading-relaxed">{JSON.stringify(request, null, 2)}</pre>
             <button type="button" onClick={send} disabled={busy} className="pill-button mt-3 disabled:opacity-60">
-              <Play className="h-4 w-4" aria-hidden="true" /> {busy ? "sending" : "send"}
+              <Play className="h-4 w-4" aria-hidden="true" /> {busy ? "Sending" : "Send"}
             </button>
           </div>
           <div className="min-w-0" aria-live="polite">
-            <p className="eyebrow">response</p>
+            <p className="eyebrow">Response</p>
             <pre className="mt-2 max-h-96 min-h-40 overflow-auto rounded-xl border bg-background p-4 font-mono text-[12px] leading-relaxed text-muted-foreground">
-              {reply || "send a message to see the reply."}
+              {reply || "Send a message to see the reply."}
             </pre>
           </div>
         </div>

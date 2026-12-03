@@ -7,7 +7,7 @@ import data from "./data.json"
 export const covid = data
 
 export type ModelId = 0 | 1 | 2 | 3 | 4
-export const MODEL_LABELS = ["same as last week", "holt-winters, level", "holt-winters, damped trend", "holt-winters, damped trend and season", "autoregression"]
+export const MODEL_LABELS = ["Same as last week", "Holt-Winters, level", "Holt-Winters, damped trend", "Holt-Winters, damped trend and season", "Autoregression"]
 
 const WEEK = 7 * 24 * 3600 * 1000
 const START = Date.parse(`${data.start}T00:00:00Z`)
@@ -16,7 +16,7 @@ const FULL = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", 
 const SHORT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })
 
 export const weekDate = (i: number) => new Date(START + i * WEEK)
-export const weekLabel = (i: number, short = false) => (short ? SHORT : FULL).format(weekDate(i)).toLowerCase()
+export const weekLabel = (i: number, short = false) => (short ? SHORT : FULL).format(weekDate(i))
 
 /** Index of the first week a fold forecasts. Everything before it is what the model was allowed to see. */
 export const foldStart = (fold: number) => data.firstOrigin + fold * data.horizon

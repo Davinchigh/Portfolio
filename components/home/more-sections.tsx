@@ -9,7 +9,7 @@ import { certifications, designs, stack, ventures } from "@/lib/site"
 
 export function Designs() {
   return (
-    <Section id="designs" eyebrow="design work" title="screens i've designed" intro="ui and ux work, from figma files to finished sites. open one to explore it.">
+    <Section id="designs" eyebrow="Design work" title="Screens I've designed" intro="UI and UX work, from Figma files to finished sites. Open one to explore it.">
       <div className="stagger grid gap-x-8 gap-y-10 md:grid-cols-3">
         {designs.map((d) => (
           <article key={d.slug}>
@@ -23,7 +23,7 @@ export function Designs() {
                   <p className="meta mt-1">{d.note}</p>
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap pt-1 text-sm text-muted-foreground group-hover:text-foreground">
-                  {"linkLabel" in d && d.linkLabel ? d.linkLabel : "figma"} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  {"LinkLabel" in d && d.linkLabel ? d.linkLabel : "Figma"} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   <span className="sr-only">(opens in a new tab)</span>
                 </span>
               </div>
@@ -38,7 +38,7 @@ export function Designs() {
 
 export function Ventures() {
   return (
-    <Section id="started" eyebrow="side projects" title="things i build on the side" intro="built on my own time, mostly with claude code. amber means still in progress.">
+    <Section id="started" eyebrow="Side projects" title="Things I build on the side" intro="Built on my own time, mostly with Claude Code. Amber means still in progress.">
       <ul className="stagger grid gap-5 md:grid-cols-3">
         {ventures.map((v) => {
           const active = v.status === "in progress"
@@ -46,7 +46,7 @@ export function Ventures() {
             <Tilt as="li" key={v.title} className={`flex flex-col rounded-2xl border bg-card p-6 ${active ? "border-route/60" : ""}`}>
               <p className="meta flex items-center gap-2">
                 <span className={`h-2 w-2 rounded-full ${active ? "bg-route" : "bg-subtle"}`} aria-hidden="true" />
-                {v.status}
+                <span className="inline-block first-letter:uppercase">{v.status}</span>
               </p>
               <h3 className="mt-1 text-lg">
                 {v.href.startsWith("http") ? (
@@ -74,9 +74,9 @@ export function Stack() {
   return (
     <Section
       id="stack"
-      eyebrow="stack"
-      title="tools i reach for"
-      intro="tools from my projects, work and study. hover or tab to any of them to see it in its own colours."
+      eyebrow="Stack"
+      title="Tools I reach for"
+      intro="Tools from my projects, work and study. Hover or tab to any of them to see it in its own colours."
     >
       <BrandGradients />
       <div className="stagger grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -144,13 +144,13 @@ export function Certifications() {
   return (
     <Section
       id="certifications"
-      eyebrow="certifications"
-      title="things i've been certified in"
-      intro="most recent first. open any certificate to see the original, and verify it where the issuer allows."
+      eyebrow="Certifications"
+      title="Things I've been certified in"
+      intro="Most recent first. Open any certificate to see the original, and verify it where the issuer allows."
     >
       <div>
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h3 className="text-xl">professional</h3>
+          <h3 className="text-xl">Professional</h3>
           <p className="meta">{count(professional)} certificates</p>
         </div>
         <div className="draw-line mt-3" aria-hidden="true" />
@@ -162,8 +162,8 @@ export function Certifications() {
       </div>
       <div className="mt-14">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h3 className="text-xl">other recognition</h3>
-          <p className="meta">languages, volunteering and appreciation</p>
+          <h3 className="text-xl">Other recognition</h3>
+          <p className="meta">Languages, volunteering and appreciation</p>
         </div>
         <div className="draw-line mt-3" aria-hidden="true" />
         <ul className="stagger mt-6 grid gap-4 sm:grid-cols-2">

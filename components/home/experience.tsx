@@ -7,7 +7,7 @@ import { Section } from "@/components/site/section"
 import { degree, roles, type Role } from "@/lib/site"
 import { ForMode } from "@/lib/visitor"
 
-const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"]
 
 function label(value: string) {
   if (value === "present" || /^\d{4}$/.test(value)) return value
@@ -181,7 +181,7 @@ function TimelineView() {
                       className={`absolute inset-y-0 flex cursor-pointer items-center whitespace-nowrap rounded-md px-2 text-sm transition-colors ${
                         isHovered ? "text-foreground underline decoration-route/60 underline-offset-4" : "text-muted-foreground"
                       }`}
-                      style={labelOnLeft ? { right: `${100 - left}%` } : { left: `calc(${left + width}% + 4px)` }}
+                      style={labelOnLeft ? { right: `${100 - left}%` } : { left: `Calc(${left + width}% + 4px)` }}
                     >
                       {r.company}
                     </span>
@@ -240,7 +240,7 @@ function TimelineView() {
             </div>
           </div>
           {chosen.summary && <p className="mt-3 text-sm text-muted-foreground">{chosen.summary}</p>}
-          {hovered && hovered !== active && <p className="meta mt-3">previewing. click the bar to keep it.</p>}
+          {hovered && hovered !== active && <p className="meta mt-3">Previewing. Click the bar to keep it.</p>}
         </div>
       )}
     </div>
@@ -252,7 +252,7 @@ export function Experience() {
   const toggle = (
     <div className="flex items-center gap-3">
       <HandNote arrow="none" className="hidden -rotate-6 text-xl sm:inline-flex">
-        try both
+        Try both
       </HandNote>
       <div role="group" aria-label="Experience view" className="relative grid grid-cols-2 rounded-full border bg-card p-1">
         <span aria-hidden="true" className={`seg-pill inset-y-1 left-1 w-[calc(50%-4px)] ${view === "timeline" ? "translate-x-full" : ""}`} />
@@ -266,7 +266,7 @@ export function Experience() {
               view === v ? "text-background" : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            {v}
+            {v === "list" ? "List" : "Timeline"}
           </button>
         ))}
       </div>
@@ -276,15 +276,15 @@ export function Experience() {
   return (
     <Section
       id="experience"
-      eyebrow={<ForMode recruiter="experience" explorer="the road so far" />}
-      title={<ForMode recruiter="where i've worked" explorer="every stop taught me something" />}
+      eyebrow={<ForMode recruiter="Experience" explorer="The road so far" />}
+      title={<ForMode recruiter="Where I've worked" explorer="Every stop taught me something" />}
       aside={toggle}
     >
       <div key={view} className="swap-in">
         {view === "list" ? <ListView /> : <TimelineView />}
       </div>
       <div className="mt-10 flex flex-wrap items-baseline gap-x-6 gap-y-2 rounded-2xl border bg-card px-5 py-4">
-        <p className="eyebrow">education</p>
+        <p className="eyebrow">Education</p>
         <p className="font-medium">{degree.detail}</p>
         <p className="text-sm text-muted-foreground">{degree.school}</p>
         <p className="meta sm:ml-auto">{degree.dates}</p>

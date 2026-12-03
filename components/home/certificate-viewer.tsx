@@ -16,7 +16,7 @@ export function CertificateViewer({ doc, issuer }: { doc: CertificateDoc; issuer
         className="link inline-flex min-h-11 items-center gap-1.5 text-sm"
       >
         <Award className="h-4 w-4" aria-hidden="true" />
-        view certificate<span className="sr-only">: {doc.label}</span>
+        View certificate<span className="sr-only">: {doc.label}</span>
       </button>
 
       <dialog
@@ -46,12 +46,12 @@ export function CertificateViewer({ doc, issuer }: { doc: CertificateDoc; issuer
             <div className="flex flex-wrap gap-3 border-t px-5 py-3">
               {doc.pdf && (
                 <a href={doc.pdf} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1.5 py-2 text-sm">
-                  <Download className="h-4 w-4" aria-hidden="true" /> open the pdf
+                  <Download className="h-4 w-4" aria-hidden="true" /> Open the PDF
                 </a>
               )}
               {doc.verify && (
                 <a href={doc.verify} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1.5 py-2 text-sm">
-                  verify it online <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  Verify it online <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
               )}

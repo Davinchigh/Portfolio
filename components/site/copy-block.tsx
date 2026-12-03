@@ -34,7 +34,7 @@ export function CopyBlock({ versions, label }: { versions: { name: string; text:
           className="inline-flex h-11 items-center gap-2 rounded-lg px-3 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
         >
           {done ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
-          <span aria-live="polite">{done ? "copied" : "copy"}</span>
+          <span aria-live="polite">{done ? "Copied" : "Copy"}</span>
         </button>
       </div>
       <pre className="whitespace-pre-wrap p-5 font-mono text-[13px] leading-7 [overflow-wrap:anywhere]">

@@ -280,7 +280,7 @@ export function Marquee({ children, seconds = 60, label }: { children: ReactNode
         </div>
       </div>
       <div className="marquee-controls">
-        <span className="meta hidden sm:inline">drag, swipe or scroll sideways</span>
+        <span className="meta hidden sm:inline">Drag, swipe or scroll sideways</span>
         <button type="button" className="marquee-btn" aria-label="Previous" onClick={() => nudge.current(-1)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
         </button>

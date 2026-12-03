@@ -11,13 +11,13 @@ const updated = "28 October 2026"
 export default function PrivacyPage() {
   return (
     <main className="wrap max-w-2xl pb-24 pt-28 sm:pt-32">
-      <p className="eyebrow">privacy</p>
-      <h1 className="mt-3 text-3xl sm:text-4xl">what this site does with your data</h1>
-      <p className="meta mt-3">last updated {updated}</p>
+      <p className="eyebrow">Privacy</p>
+      <h1 className="mt-3 text-3xl sm:text-4xl">What this site does with your data</h1>
+      <p className="meta mt-3">Last updated {updated}</p>
 
       <div className="mt-10 space-y-8 leading-relaxed text-muted-foreground [&_p]:max-w-[34em]">
         <section>
-          <h2 className="text-lg font-medium text-foreground">the short version</h2>
+          <h2 className="text-lg font-medium text-foreground">The short version</h2>
           <p className="mt-2">
             No accounts, no cookies, no ads and no tracking. I don&apos;t store anything about you. The only personal thing
             this site touches is a rough idea of where you are, so the globe can say hello. It&apos;s shown to you and then
@@ -26,7 +26,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-medium text-foreground">the globe</h2>
+          <h2 className="text-lg font-medium text-foreground">The globe</h2>
           <ul className="mt-2 list-disc space-y-2 pl-5">
             <li>
               My host, Vercel, works out an approximate city and country from your IP address when your browser asks for the
@@ -47,10 +47,10 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-medium text-foreground">remembering how you read</h2>
+          <h2 className="text-lg font-medium text-foreground">Remembering how you read</h2>
           <ul className="mt-2 list-disc space-y-2 pl-5">
             <li>
-              If you pick &quot;i&apos;m hiring&quot; or &quot;just looking around&quot;, your browser keeps that choice (in local
+              If you pick &quot;I&apos;m hiring&quot; or &quot;just looking around&quot;, your browser keeps that choice (in local
               storage, not a cookie) so the page opens the same way next time. It never leaves your device, and clearing
               your browser data removes it.
             </li>
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-medium text-foreground">hosting logs</h2>
+          <h2 className="text-lg font-medium text-foreground">Hosting logs</h2>
           <p className="mt-2">
             Like any website, Vercel keeps short-lived server logs (for example, IP addresses and pages requested) to keep the
             site running and secure. That&apos;s covered by{" "}
@@ -77,7 +77,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-medium text-foreground">why this is allowed</h2>
+          <h2 className="text-lg font-medium text-foreground">Why this is allowed</h2>
           <p className="mt-2">
             Showing you a friendly, personalised greeting is a legitimate interest that has very little impact on you, because
             nothing is kept. If you&apos;re in the EU or UK that&apos;s the lawful basis under the GDPR. In Ghana, this site
@@ -86,7 +86,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-medium text-foreground">emailing me</h2>
+          <h2 className="text-lg font-medium text-foreground">Emailing me</h2>
           <p className="mt-2">
             If you email me, I&apos;ll have your name, email address and whatever you write. I only use it to reply, and
             I&apos;ll delete it if you ask.
@@ -94,7 +94,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-medium text-foreground">questions or requests</h2>
+          <h2 className="text-lg font-medium text-foreground">Questions or requests</h2>
           <p className="mt-2">
             Write to{" "}
             <a href={`mailto:${person.email}`} className="link">

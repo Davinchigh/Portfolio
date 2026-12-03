@@ -52,7 +52,7 @@ function BuildCard({ build, index }: { build: (typeof builds)[number]; index: nu
             aria-expanded={false}
             className="inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-medium transition-colors hover:border-amber/60 hover:text-amber"
           >
-            try this build
+            Try this build
           </button>
         ) : (
           <form
@@ -63,7 +63,7 @@ function BuildCard({ build, index }: { build: (typeof builds)[number]; index: nu
             className="swap-in space-y-3"
           >
             <label htmlFor={id} className="block text-sm">
-              what should it call you? <span className="text-muted-foreground">(optional)</span>
+              What should it call you? <span className="text-muted-foreground">(optional)</span>
             </label>
             <input
               id={id}
@@ -72,7 +72,7 @@ function BuildCard({ build, index }: { build: (typeof builds)[number]; index: nu
               autoFocus
               autoComplete="given-name"
               maxLength={30}
-              placeholder="your first name"
+              placeholder="Your first name"
               className="h-11 w-full rounded-xl border bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-amber"
             />
             <div className="flex flex-wrap items-center gap-3">
@@ -82,11 +82,11 @@ function BuildCard({ build, index }: { build: (typeof builds)[number]; index: nu
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-foreground px-5 text-sm font-medium text-background"
               >
-                open it{who ? ` for ${who}` : ""} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                Open it{who ? ` for ${who}` : ""} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
               <button type="button" onClick={() => setOpen(false)} className="min-h-11 px-2 text-sm text-muted-foreground hover:text-foreground">
-                cancel
+                Cancel
               </button>
             </div>
           </form>
@@ -101,12 +101,12 @@ export function Builds() {
   return (
     <Section
       id="builds"
-      eyebrow="builds you can try"
-      title="apps i built for a friend, now for you"
-      intro="i made these as personal learning apps for one person. these copies greet whoever opens them. your name never leaves your browser."
+      eyebrow="Builds you can try"
+      title="Apps I built for a friend, now for you"
+      intro="I made these as personal learning apps for one person. These copies greet whoever opens them. Your name never leaves your browser."
       aside={
         <HandNote arrow="none" className="hidden -rotate-3 text-xl sm:inline-flex">
-          go on, open one
+          Go on, open one
         </HandNote>
       }
     >

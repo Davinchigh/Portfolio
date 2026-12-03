@@ -7,15 +7,15 @@ export const metadata: Metadata = { title: "Resume | Benedict Frimpong Boateng" 
 
 const RESUME_PROJECTS = ["cravebox", "shoptally", "studyflow", "ai-test-case-generator"]
 
-const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"]
 const label = (v: string) => (v === "present" || /^\d{4}$/.test(v) ? v : `${MONTHS[Number(v.split("-")[1]) - 1]} ${v.split("-")[0]}`)
 const sortKey = (v: string) => (v === "present" ? "9999" : v)
 
 const education = [
   { title: degree.school, detail: degree.detail, dates: degree.dates, coursework: degree.coursework },
-  { title: "Brandenburg University of Applied Sciences", detail: "End-to-End Business Processes with SAP S/4HANA Cloud (IEE2E)", dates: "june 2026" },
-  { title: "Claude Academy by Anthropic", detail: "Certifications in Claude Code, MCP and AI fluency", dates: "sept 2026 to present" },
-  { title: "ALX", detail: "AI Starter Kit", dates: "apr to may 2025" },
+  { title: "Brandenburg University of Applied Sciences", detail: "End-to-End Business Processes with SAP S/4HANA Cloud (IEE2E)", dates: "June 2026" },
+  { title: "Claude Academy by Anthropic", detail: "Certifications in Claude Code, MCP and AI fluency", dates: "Sept 2026 to present" },
+  { title: "ALX", detail: "AI Starter Kit", dates: "Apr to May 2025" },
 ]
 
 function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -47,26 +47,26 @@ export default function ResumePage() {
   return (
     <main>
       <header className="wrap pb-6 pt-32 sm:pt-40">
-        <p className="eyebrow">resume</p>
+        <p className="eyebrow">Resume</p>
         <h1 className="mt-4 text-5xl tracking-[-0.05em] sm:text-6xl">{person.fullName}</h1>
         <p className="mt-5 max-w-xl text-lg text-muted-foreground">{person.role}, based in {person.location}.</p>
         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
           <a href={person.cv} download className="pill-button">
-            <Download className="h-4 w-4" aria-hidden="true" /> download cv (pdf)
+            <Download className="h-4 w-4" aria-hidden="true" /> Download CV (PDF)
           </a>
           <a href={`mailto:${person.email}`} className="link inline-flex min-h-11 items-center break-all text-sm text-muted-foreground">
             {person.email}
           </a>
           {socials.slice(0, 2).map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center text-sm">
-              {s.label.toLowerCase()}
+              {s.label}
             </a>
           ))}
         </div>
       </header>
 
       <div className="wrap pb-10">
-        <Block id="r-experience" title="experience">
+        <Block id="r-experience" title="Experience">
           <ul>
             {ordered.filter((r) => r.kind === "work").map((r) => (
               <Row key={r.id} title={r.company} sub={r.role} dates={r.start === r.end ? label(r.start) : `${label(r.start)} to ${label(r.end)}`}>
@@ -92,7 +92,7 @@ export default function ResumePage() {
           </ul>
         </Block>
 
-        <Block id="r-projects" title="selected projects">
+        <Block id="r-projects" title="Selected projects">
           <ul>
             {RESUME_PROJECTS.map((slug) => work.find((w) => w.slug === slug)).map(
               (w) =>
@@ -112,7 +112,7 @@ export default function ResumePage() {
           </ul>
         </Block>
 
-        <Block id="r-volunteer" title="volunteering and leadership">
+        <Block id="r-volunteer" title="Volunteering and leadership">
           <ul>
             {ordered.filter((r) => r.kind !== "work").map((r) => (
               <Row key={r.id} title={r.company} sub={r.role} dates={r.start === r.end ? label(r.start) : `${label(r.start)} to ${label(r.end)}`}>
@@ -138,11 +138,11 @@ export default function ResumePage() {
           </ul>
         </Block>
 
-        <Block id="r-education" title="education">
+        <Block id="r-education" title="Education">
           <ul>
             {education.map((e) => (
               <Row key={e.title} title={e.title} sub={e.detail} dates={e.dates}>
-                {"coursework" in e && e.coursework && (
+                {"Coursework" in e && e.coursework && (
                   <dl className="space-y-2">
                     {e.coursework.map((c) => (
                       <div key={c.area}>
@@ -157,7 +157,7 @@ export default function ResumePage() {
           </ul>
         </Block>
 
-        <Block id="r-skills" title="skills">
+        <Block id="r-skills" title="Skills">
           <ul className="grid gap-6 sm:grid-cols-3">
             {stack.map((g) => (
               <li key={g.label}>
@@ -172,7 +172,7 @@ export default function ResumePage() {
           </p>
         </Block>
 
-        <Block id="r-certs" title="certifications">
+        <Block id="r-certs" title="Certifications">
           <ul>
             {certifications.map((c) => (
               <Row key={c.issuer} title={c.issuer} sub={c.items.join(", ")} dates={c.year} />

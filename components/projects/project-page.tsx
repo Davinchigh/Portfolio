@@ -19,7 +19,7 @@ export function ProjectPage({
   return (
     <main className="wrap pb-24 pt-28 sm:pt-36">
       <Link href="/projects" className="link inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" /> all projects
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All projects
       </Link>
       <header className="settle mt-6">
         <p className="eyebrow">{eyebrow}</p>
@@ -27,7 +27,7 @@ export function ProjectPage({
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{intro}</p>
         <p className="mt-4">
           <a href={code} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center gap-1 text-sm font-medium">
-            read the code <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            Read the code <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             <span className="sr-only">(opens in a new tab)</span>
           </a>
         </p>
@@ -40,7 +40,7 @@ export function ProjectPage({
 export function Notes({ items }: { items: { title: string; body: ReactNode }[] }) {
   return (
     <section className="mt-20" aria-label="How it works">
-      <p className="eyebrow">how it works</p>
+      <p className="eyebrow">How it works</p>
       <ul className="mt-6 grid gap-8 md:grid-cols-3">
         {items.map((item) => (
           <li key={item.title} className="border-l-2 border-route/40 pl-5">

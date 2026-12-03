@@ -67,7 +67,7 @@ export function ThemedShot({
               className={`inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium transition-colors ${on ? "bg-white text-black" : "text-white/80 hover:text-white"}`}
             >
               <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="sr-only sm:not-sr-only">{v}</span>
+              <span className="sr-only sm:not-sr-only">{v === "light" ? "Light" : "Dark"}</span>
             </button>
           )
         })}

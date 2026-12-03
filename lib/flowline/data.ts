@@ -128,26 +128,26 @@ export const PAID_INVOICES = ["INV-2041", "INV-2077", "INV-2102"]
 
 export const SAMPLE_MESSAGES = [
   {
-    label: "double charge, business customer",
+    label: "Double charge, business customer",
     text: "Hello, this is Ama from Adom Stores (ama@adomstores.com). I was charged twice for my subscription this month, GH₵ 480 each time, on 3 Nov. This is the third time I am writing and it is urgent. Please refund one payment today. Order ref #48213.",
   },
   {
-    label: "app crash",
-    text: "Hi team, the app crashes every time I open the sales report on my phone. It started after yesterday's update. I get an error and it closes. kojo@kmart.gh",
+    label: "App crash",
+    text: "Hi team, the app crashes every time I open the sales report on my phone. It started after yesterday's update. I get an error and it closes. Kojo@kmart.gh",
   },
   {
-    label: "pricing question",
+    label: "Pricing question",
     text: "Good afternoon. How much does the pro plan cost for three shops, and is there a discount if we pay yearly? You can call me on 024 555 0142. Thanks, Efua (efua.b@gmail.com)",
   },
   {
-    label: "missing parcel",
+    label: "Missing parcel",
     text: "My order #51877 has not arrived and tracking says delivered. I needed the receipt printer for market day tomorrow!! Please help asap.",
   },
 ]
 
 export const SAMPLE_INVOICES = [
   {
-    label: "clean invoice",
+    label: "Clean invoice",
     text: `INVOICE INV-2118
 Vendor: Kasapa Packaging Ltd
 Date: 2026-11-10
@@ -162,7 +162,7 @@ Tax: 96.75
 Total: 741.75`,
   },
   {
-    label: "totals do not add up",
+    label: "Totals do not add up",
     text: `INVOICE INV-2119
 Vendor: BrightSpark Electricals
 Date: 2026-11-11
@@ -176,7 +176,7 @@ Tax: 198.00
 Total: 1618.00`,
   },
   {
-    label: "already paid",
+    label: "Already paid",
     text: `INVOICE INV-2077
 Vendor: Kasapa Packaging Ltd
 Date: 2026-10-02
@@ -189,7 +189,7 @@ Tax: 36.00
 Total: 276.00`,
   },
   {
-    label: "large, needs sign-off",
+    label: "Large, needs sign-off",
     text: `INVOICE INV-2120
 Vendor: ColdChain Refrigeration
 Date: 2026-11-12

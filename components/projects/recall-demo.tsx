@@ -6,12 +6,12 @@ import { ArrowRight, Search } from "lucide-react"
 import { buildIndex, highlight, search, type Doc } from "@/lib/recall/search"
 
 const SUGGESTIONS = [
-  "has he led a team?",
-  "any SAP experience?",
-  "projects with workflow automation",
-  "what did he build with FastAPI?",
-  "which certificates are from Anthropic?",
-  "how can I contact him?",
+  "Has he led a team?",
+  "Any SAP experience?",
+  "Projects with workflow automation",
+  "What did he build with FastAPI?",
+  "Which certificates are from Anthropic?",
+  "How can I contact him?",
 ]
 
 export function RecallDemo({ docs }: { docs: Doc[] }) {
@@ -23,7 +23,7 @@ export function RecallDemo({ docs }: { docs: Doc[] }) {
   return (
     <div className="rounded-2xl border bg-card p-5 sm:p-8">
       <label htmlFor="recall-q" className="eyebrow block">
-        ask about my work
+        Ask about my work
       </label>
       <div className="relative mt-3">
         <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-subtle" aria-hidden="true" />
@@ -33,7 +33,7 @@ export function RecallDemo({ docs }: { docs: Doc[] }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           autoComplete="off"
-          placeholder="type a question"
+          placeholder="Type a question"
           className="h-14 w-full rounded-xl border bg-background pl-12 pr-4 text-lg outline-none focus-visible:ring-2 focus-visible:ring-amber"
         />
       </div>
@@ -57,7 +57,7 @@ export function RecallDemo({ docs }: { docs: Doc[] }) {
       <div className="mt-8" aria-live="polite">
         {hits.length === 0 ? (
           <p className="text-muted-foreground">
-            {query.trim() ? "nothing on this site matches that. try other words, or one of the questions above." : "type a question to search the site."}
+            {query.trim() ? "Nothing on this site matches that. Try other words, or one of the questions above." : "Type a question to search the site."}
           </p>
         ) : (
           <ol key={query} className="space-y-3">
@@ -69,11 +69,11 @@ export function RecallDemo({ docs }: { docs: Doc[] }) {
               >
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
                   <p className="meta flex items-center gap-2">
-                    <span className={i === 0 ? "text-route" : ""}>{i === 0 ? "best match" : `match ${i + 1}`}</span>
+                    <span className={i === 0 ? "text-route" : ""}>{i === 0 ? "Best match" : `Match ${i + 1}`}</span>
                     <span aria-hidden="true">/</span>
-                    <span>{hit.doc.kind}</span>
+                    <span className="first-letter:uppercase inline-block">{hit.doc.kind}</span>
                   </p>
-                  <span className="flex items-center gap-2" title={`relevance score ${hit.score.toFixed(2)}`}>
+                  <span className="flex items-center gap-2" title={`Relevance score ${hit.score.toFixed(2)}`}>
                     <span className="h-1 w-16 overflow-hidden rounded-full bg-muted">
                       <span className="block h-full rounded-full bg-route" style={{ width: `${(hit.score / top) * 100}%` }} />
                     </span>
@@ -93,7 +93,7 @@ export function RecallDemo({ docs }: { docs: Doc[] }) {
                   )}
                 </p>
                 <Link href={hit.doc.href} className="link mt-3 inline-flex min-h-11 items-center gap-1 text-sm">
-                  see it on the site <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  See it on the site <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </li>
             ))}

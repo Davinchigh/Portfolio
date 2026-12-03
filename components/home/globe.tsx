@@ -29,7 +29,7 @@ function offset(d: Date, timeZone: string) {
 }
 
 function gap(minutes: number) {
-  if (minutes === 0) return "same time as you, by the way."
+  if (minutes === 0) return "Same time as you, by the way."
   const abs = Math.abs(minutes)
   const h = Math.floor(abs / 60)
   const m = abs % 60
@@ -203,18 +203,18 @@ export function Globe() {
         <div className="min-w-0">
           <p className="eyebrow relative text-signal">
             <Stop you />
-            where you come in
+            Where you come in
           </p>
           <h2 id="now-title" className="mt-3 text-3xl sm:text-[2.6rem] sm:leading-[1.05]">
-            <Glitch text={mode === "recruiter" ? `next stop: ${company ? company : "your team"}` : "next stop: wherever you're headed"} />
+            <Glitch text={mode === "recruiter" ? `Next stop: ${company ? company : "your team"}` : "Next stop: wherever you're headed"} />
           </h2>
           <div className="mt-8 space-y-4 text-lg leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
             {sameCity ? (
               <p aria-live="polite">
-                you&apos;re reading this from <Hi>{place}</Hi>, and so am i
+                You&apos;re reading this from <Hi>{place}</Hi>, and so am I
                 {now && (
                   <>
-                    . it&apos;s <Hi>{clock(now, HOME_TZ)}</Hi> for both of us
+                    . It&apos;s <Hi>{clock(now, HOME_TZ)}</Hi> for both of us
                   </>
                 )}
                 {home.tempC != null && (
@@ -223,14 +223,14 @@ export function Globe() {
                     and <Hi>{home.tempC}°C</Hi> outside
                   </>
                 )}
-                . small world.
+                . Small world.
               </p>
             ) : (
               <>
                 <p aria-live="polite">
                   {visitor ? (
                     <>
-                      you&apos;re reading this from somewhere near <Hi>{place}</Hi>
+                      You&apos;re reading this from somewhere near <Hi>{place}</Hi>
                       {now && visitorTz ? (
                         <>
                           , where it&apos;s <Hi>{clock(now, visitorTz)}</Hi>.
@@ -240,17 +240,17 @@ export function Globe() {
                       )}
                     </>
                   ) : !loaded ? (
-                    "finding you on the map..."
+                    "Finding you on the map..."
                   ) : now && visitorTz ? (
                     <>
-                      you&apos;re somewhere on this globe, where it&apos;s <Hi>{clock(now, visitorTz)}</Hi>. that much i know.
+                      You&apos;re somewhere on this globe, where it&apos;s <Hi>{clock(now, visitorTz)}</Hi>. That much I know.
                     </>
                   ) : (
-                    "you're somewhere on this globe. that much i know."
+                    "You're somewhere on this globe. That much I know."
                   )}
                 </p>
                 <p>
-                  i&apos;m in <Hi>{home.city.toLowerCase()}</Hi>
+                  I&apos;m in <Hi>{home.city}</Hi>
                   {now && (
                     <>
                       , where it&apos;s <Hi>{clock(now, HOME_TZ)}</Hi>
@@ -268,19 +268,19 @@ export function Globe() {
             )}
             <p className="text-foreground">
               {mode === "recruiter"
-                ? "every stop on this road added something: data, testing, teaching, then ai. i'd like the next one to be with you."
-                : "a few years ago i was a statistics student with a lot of curiosity and no plan. if that road led here, yours can lead somewhere good too."}
+                ? "Every stop on this road added something: data, testing, teaching, then AI. I'd like the next one to be with you."
+                : "A few years ago I was a statistics student with a lot of curiosity and no plan. If that road led here, yours can lead somewhere good too."}
             </p>
           </div>
           <HandNote arrow="none" className="mt-8 -rotate-2 text-xl">
-            give it a spin
+            Give it a spin
           </HandNote>
           <p className="meta mt-8 max-w-sm text-[13px] leading-relaxed">
-            your rough location is worked out from your IP address by my host, shown only to you, and never saved.{" "}
+            Your rough location is worked out from your IP address by my host, shown only to you, and never saved.{" "}
             <Link href="/privacy" className="link">
-              privacy
+              Privacy
             </Link>
-            . weather by{" "}
+            . Weather by{" "}
             <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" className="link">
               open-meteo
             </a>
@@ -294,7 +294,7 @@ export function Globe() {
             role="img"
             aria-label={`A dotted globe marking ${home.city}${visitor ? ` and ${visitor.city}` : ""}. Drag to spin it.`}
             className="h-full w-full cursor-grab opacity-0 transition-opacity duration-1000 active:cursor-grabbing motion-reduce:transition-none"
-            style={{ contain: "layout paint size", touchAction: "pan-y" }}
+            style={{ contain: "Layout paint size", touchAction: "Pan-y" }}
             onPointerDown={(e) => {
               pointer.current = e.clientX
               target.current = null
@@ -329,7 +329,7 @@ export function Globe() {
           )}
           <div className="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-4 text-xs text-subtle">
             <span className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-route" aria-hidden="true" /> me
+              <span className="h-2 w-2 rounded-full bg-route" aria-hidden="true" /> Me
             </span>
             {visitor && (
               <span className="flex items-center gap-1.5">

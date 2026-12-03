@@ -24,19 +24,19 @@ export function supportTriage({ pause = async () => {} }: Pace = {}): Workflow<s
   const steps: Step<string>[] = [
     {
       id: "clean",
-      name: "clean the message",
-      about: "trim it, collapse whitespace, count the words",
+      name: "Clean the message",
+      about: "Trim it, collapse whitespace, count the words",
       run: async ({ input }) => {
         await pause(350)
         const text = input.replace(/\s+/g, " ").trim()
-        if (!text) throw new Error("the message is empty")
+        if (!text) throw new Error("The message is empty")
         return { text, words: text.split(" ").length }
       },
     },
     {
       id: "classify",
-      name: "classify the intent",
-      about: `naive bayes model trained on ${model.examples} labelled messages`,
+      name: "Classify the intent",
+      about: `Naive Bayes model trained on ${model.examples} labelled messages`,
       needs: ["clean"],
       run: async ({ outputs }) => {
         await pause(700)
@@ -45,8 +45,8 @@ export function supportTriage({ pause = async () => {} }: Pace = {}): Workflow<s
     },
     {
       id: "extract",
-      name: "extract the details",
-      about: "emails, phone numbers, amounts, order ids, dates, urgency",
+      name: "Extract the details",
+      about: "Emails, phone numbers, amounts, order ids, dates, urgency",
       needs: ["clean"],
       run: async ({ outputs }) => {
         await pause(500)
@@ -55,13 +55,13 @@ export function supportTriage({ pause = async () => {} }: Pace = {}): Workflow<s
     },
     {
       id: "customer",
-      name: "look up the customer",
-      about: "a stand-in for a CRM call that times out on its first try",
+      name: "Look up the customer",
+      about: "A stand-in for a CRM call that times out on its first try",
       needs: ["extract"],
       retry: { attempts: 3, backoffMs: 400 },
       run: async ({ outputs, attempt }): Promise<Customer> => {
         await pause(450)
-        if (attempt === 1) throw new Error("customer directory timed out")
+        if (attempt === 1) throw new Error("Customer directory timed out")
         const email = (outputs.extract as Entities).emails[0]
         const found = email ? CUSTOMERS[email] : undefined
         return found ? { known: true, ...found } : { known: false }
@@ -69,8 +69,8 @@ export function supportTriage({ pause = async () => {} }: Pace = {}): Workflow<s
     },
     {
       id: "priority",
-      name: "score the priority",
-      about: "urgency words, repeat contact, plan and money at stake",
+      name: "Score the priority",
+      about: "Urgency words, repeat contact, plan and money at stake",
       needs: ["classify", "extract", "customer"],
       run: async ({ outputs }): Promise<Priority> => {
         await pause(400)
@@ -81,7 +81,7 @@ export function supportTriage({ pause = async () => {} }: Pace = {}): Workflow<s
         let score = 0
         if (entities.urgency.length) {
           score += Math.min(3, entities.urgency.length)
-          reasons.push(`urgent wording: ${entities.urgency.join(", ")}`)
+          reasons.push(`Urgent wording: ${entities.urgency.join(", ")}`)
         }
         if (customer.plan === "business") {
           score += 2
@@ -104,8 +104,8 @@ export function supportTriage({ pause = async () => {} }: Pace = {}): Workflow<s
     },
     {
       id: "route",
-      name: "route to a team",
-      about: "by intent, with a response target; unsure cases go to a person",
+      name: "Route to a team",
+      about: "By intent, with a response target; unsure cases go to a person",
       needs: ["classify", "priority"],
       run: async ({ outputs }): Promise<Route> => {
         await pause(350)
@@ -122,8 +122,8 @@ export function supportTriage({ pause = async () => {} }: Pace = {}): Workflow<s
     },
     {
       id: "escalate",
-      name: "page the duty lead",
-      about: "only runs when the priority is high",
+      name: "Page the duty lead",
+      about: "Only runs when the priority is high",
       needs: ["priority", "route"],
       when: ({ outputs }) => (outputs.priority as Priority | undefined)?.level === "high",
       run: async ({ outputs }) => {
@@ -134,8 +134,8 @@ export function supportTriage({ pause = async () => {} }: Pace = {}): Workflow<s
     },
     {
       id: "draft",
-      name: "draft the reply",
-      about: "a template filled with what was found, for a person to send",
+      name: "Draft the reply",
+      about: "A template filled with what was found, for a person to send",
       needs: ["classify", "extract", "customer", "route"],
       run: async ({ outputs }) => {
         await pause(500)
@@ -163,7 +163,7 @@ export function supportTriage({ pause = async () => {} }: Pace = {}): Workflow<s
       },
     },
   ]
-  return { id: "support-triage", name: "support inbox triage", steps }
+  return { id: "support-triage", name: "Support inbox triage", steps }
 }
 
 type Approval = { decision: "auto-approved" | "needs manager" | "needs finance director"; limit: string }
@@ -172,18 +172,18 @@ export function invoiceIntake({ pause = async () => {} }: Pace = {}): Workflow<s
   const steps: Step<string>[] = [
     {
       id: "read",
-      name: "read the invoice",
-      about: "vendor, number, dates, line items and totals",
+      name: "Read the invoice",
+      about: "Vendor, number, dates, line items and totals",
       run: async ({ input }): Promise<Invoice> => {
         await pause(600)
-        if (!input.trim()) throw new Error("the invoice is empty")
+        if (!input.trim()) throw new Error("The invoice is empty")
         return parseInvoice(input)
       },
     },
     {
       id: "check",
-      name: "check the arithmetic",
-      about: "line items against the subtotal, subtotal and tax against the total",
+      name: "Check the arithmetic",
+      about: "Line items against the subtotal, subtotal and tax against the total",
       needs: ["read"],
       run: async ({ outputs }) => {
         await pause(550)
@@ -194,8 +194,8 @@ export function invoiceIntake({ pause = async () => {} }: Pace = {}): Workflow<s
     },
     {
       id: "duplicate",
-      name: "check for a duplicate",
-      about: "against invoice numbers already paid",
+      name: "Check for a duplicate",
+      about: "Against invoice numbers already paid",
       needs: ["read"],
       run: async ({ outputs }) => {
         await pause(450)
@@ -206,8 +206,8 @@ export function invoiceIntake({ pause = async () => {} }: Pace = {}): Workflow<s
     },
     {
       id: "approve",
-      name: "decide who approves",
-      about: "under 1,000 is automatic, under 5,000 a manager, above that finance",
+      name: "Decide who approves",
+      about: "Under 1,000 is automatic, under 5,000 a manager, above that finance",
       needs: ["check", "duplicate"],
       run: async ({ outputs }): Promise<Approval> => {
         await pause(400)
@@ -219,8 +219,8 @@ export function invoiceIntake({ pause = async () => {} }: Pace = {}): Workflow<s
     },
     {
       id: "schedule",
-      name: "schedule the payment",
-      about: "two days before the due date; only for automatic approvals",
+      name: "Schedule the payment",
+      about: "Two days before the due date; only for automatic approvals",
       needs: ["approve"],
       when: ({ outputs }) => (outputs.approve as Approval | undefined)?.decision === "auto-approved",
       run: async ({ outputs }) => {
@@ -233,8 +233,8 @@ export function invoiceIntake({ pause = async () => {} }: Pace = {}): Workflow<s
     },
     {
       id: "notify",
-      name: "tell the right person",
-      about: "a summary for the approver, or a confirmation for accounts",
+      name: "Tell the right person",
+      about: "A summary for the approver, or a confirmation for accounts",
       needs: ["approve"],
       run: async ({ outputs }) => {
         await pause(350)
@@ -245,7 +245,7 @@ export function invoiceIntake({ pause = async () => {} }: Pace = {}): Workflow<s
       },
     },
   ]
-  return { id: "invoice-intake", name: "invoice intake", steps }
+  return { id: "invoice-intake", name: "Invoice intake", steps }
 }
 
 export const classifierModel = model

@@ -18,7 +18,7 @@ function Lesson({ title, line, index }: { title: string; line: string; index: nu
 export function Lessons() {
   const titles = lessons.map((l) => l.title)
   return (
-    <Section id="lessons" eyebrow="lessons from the road" title="three things the road taught me">
+    <Section id="lessons" eyebrow="Lessons from the road" title="Three things the road taught me">
       <ScrollBand rows={[titles, [...titles].reverse()]} />
       <ul className="stagger mt-12 grid gap-10 md:grid-cols-3">
         {lessons.map((l, i) => (

@@ -7,9 +7,9 @@ export const metadata: Metadata = {
 }
 
 const routes = [
-  { href: "/#work", label: "the work", note: "five builds, the problem and the result" },
-  { href: "/projects", label: "every project", note: "everything i've shipped" },
-  { href: "/resume", label: "the resume", note: "roles, education and certificates" },
+  { href: "/#work", label: "The work", note: "Five builds, the problem and the result" },
+  { href: "/projects", label: "Every project", note: "Everything I've shipped" },
+  { href: "/resume", label: "The resume", note: "Roles, education and certificates" },
 ]
 
 /** A wrong turn on the road: says so plainly and offers three ways back. */
@@ -17,7 +17,7 @@ export default function NotFound() {
   return (
     <main className="wrap flex min-h-[78svh] flex-col justify-center pb-16 pt-32">
       <p className="eyebrow">404, off the road</p>
-      <h1 className="mt-4 max-w-2xl text-4xl sm:text-6xl sm:leading-[1.02]">this road doesn&apos;t go anywhere.</h1>
+      <h1 className="mt-4 max-w-2xl text-4xl sm:text-6xl sm:leading-[1.02]">This road doesn&apos;t go anywhere.</h1>
       <p className="mt-5 max-w-lg text-muted-foreground">
         The page you were after has moved or never existed. Here are three places that do.
       </p>
@@ -37,7 +37,7 @@ export default function NotFound() {
         ))}
       </ul>
       <Link href="/" className="link mt-8 inline-flex min-h-11 w-fit items-center text-sm">
-        or start from the beginning
+        Or start from the beginning
       </Link>
     </main>
   )
