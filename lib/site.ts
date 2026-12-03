@@ -282,7 +282,7 @@ export const work: Work[] = [
       { label: "explore it live", href: "/projects/covid-19" },
       {
         label: "code",
-        href: "https://github.com/Davinchigh/Time-Series-Analysis-of-COVID-19-Cases-Using-Holt-Winters-and-Autoregressive-Models-For-Ghana-",
+        href: "https://github.com/Davinchigh/ghana-covid19-forecasting",
       },
     ],
   },

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "Stand in a week since 2022, see what each model forecast for Ghana's COVID-19 cases, and compare it with what was reported. Data, code and tests included.",
 }
 
-const REPO = "https://github.com/Davinchigh/Time-Series-Analysis-of-COVID-19-Cases-Using-Holt-Winters-and-Autoregressive-Models-For-Ghana-"
+const REPO = "https://github.com/Davinchigh/ghana-covid19-forecasting"
 const FILES = `${REPO}/blob/main`
 
 const commands = (activate: string, python: string) => `git clone ${REPO}.git covid-ghana
