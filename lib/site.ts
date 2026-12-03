@@ -270,13 +270,13 @@ export const work: Work[] = [
     slug: "covid-time-series",
     org: "university of ghana, final year project",
     title: "Forecasting COVID-19 cases in Ghana",
-    hook: "a reproducible pipeline that forecasts daily cases four weeks out.",
-    problem: "noisy daily case data made simple trend lines misleading for planning.",
+    hook: "a reproducible pipeline that forecasts weekly cases four weeks out.",
+    problem: "noisy, unevenly reported case data made simple trend lines misleading for planning.",
     role: "data cleaning, EDA, STL decomposition, stationarity tests, then Holt-Winters and autoregressive models in python.",
-    outcome: "28-day forecasts with prediction intervals, checked with rolling-origin cross-validation.",
+    outcome: "28-day forecasts with 95% prediction intervals, checked with rolling-origin cross-validation against a naive baseline.",
     tags: ["python", "time series", "statistics"],
     image: "/images/covid-time-series.png",
-    imageAlt: "Chart of Ghana's daily COVID-19 cases with a 28-day forecast and prediction interval",
+    imageAlt: "Back-test chart: Ghana's weekly COVID-19 cases from 2022, with four-week-ahead forecasts and prediction intervals",
     contain: true,
     links: [
       {

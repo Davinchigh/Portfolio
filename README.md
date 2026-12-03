@@ -2,6 +2,8 @@
 
 **Live:** https://benedict-frimpong-boateng.vercel.app
 
+![Home page in dark mode: a greeting, two ways to explore the site, and a stack of project screens](docs/screenshot.webp)
+
 My portfolio, built with Next.js, React, TypeScript and Tailwind CSS. Besides the pages, it contains three small systems with their own tests:
 
 | What | Code | Try it |
