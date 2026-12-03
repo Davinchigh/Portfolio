@@ -812,3 +812,14 @@ html:not(.dark) .glitch[data-glitch] .glitch-a, html:not(.dark) .glitch[data-gli
 @media (prefers-reduced-motion: reduce) {
   .glitch-a, .glitch-b, .glitch-arc { display: none; }
 }
+
+/* ---------- COVID-19 page: the timeline marker and the smoothing dial ---------- */
+.covid-range { -webkit-appearance: none; appearance: none; background: transparent; margin: 0; }
+.covid-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 92px; background: transparent; }
+.covid-range::-moz-range-thumb { width: 24px; height: 92px; background: transparent; border: 0; border-radius: 0; }
+.covid-range::-moz-range-track { background: transparent; }
+.covid-dial { -webkit-appearance: none; appearance: none; background: transparent; }
+.covid-dial::-webkit-slider-runnable-track { height: 2px; background: hsl(var(--input)); }
+.covid-dial::-moz-range-track { height: 2px; background: hsl(var(--input)); }
+.covid-dial::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -10px; border-radius: 50%; background: hsl(var(--route)); border: 3px solid hsl(var(--background)); box-shadow: 0 0 0 1px hsl(var(--route)); }
+.covid-dial::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: hsl(var(--route)); border: 3px solid hsl(var(--background)); box-shadow: 0 0 0 1px hsl(var(--route)); }

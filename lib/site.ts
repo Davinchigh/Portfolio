@@ -273,12 +273,13 @@ export const work: Work[] = [
     hook: "a reproducible pipeline that forecasts weekly cases four weeks out.",
     problem: "noisy, unevenly reported case data made simple trend lines misleading for planning.",
     role: "data cleaning, EDA, STL decomposition, stationarity tests, then Holt-Winters and autoregressive models in python.",
-    outcome: "28-day forecasts with 95% prediction intervals, checked with rolling-origin cross-validation against a naive baseline.",
+    outcome: "28-day forecasts with 95% prediction intervals, checked with rolling-origin cross-validation against a naive baseline. its page lets you stand in any of 63 past weeks, compare the forecast with what was reported, and run your own back-test.",
     tags: ["python", "time series", "statistics"],
-    image: "/images/covid-time-series.png",
-    imageAlt: "Back-test chart: Ghana's weekly COVID-19 cases from 2022, with four-week-ahead forecasts and prediction intervals",
-    contain: true,
+    image: "/images/covid-explorer.webp",
+    imageDark: "/images/covid-explorer-dark.webp",
+    imageAlt: "Forecast explorer: on 15 May 2022 Holt-Winters pointed to 216 cases over four weeks and Ghana reported 1,321, shown as bars climbing out of the forecast range above a timeline since 2020",
     links: [
+      { label: "explore it live", href: "/projects/covid-19" },
       {
         label: "code",
         href: "https://github.com/Davinchigh/Time-Series-Analysis-of-COVID-19-Cases-Using-Holt-Winters-and-Autoregressive-Models-For-Ghana-",
