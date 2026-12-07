@@ -182,7 +182,7 @@ export const work: Work[] = [
     image: "/images/studyflow.webp",
     imageAlt: "StudyFlow's Now view: the next class, an overdue statistics problem set with planned and studied time, a 25 minute focus timer, and a summary of overdue, due today and studied this week",
     links: [
-      { label: "Open the app", href: "https://studyflow-kappa-ashen.vercel.app" },
+      { label: "Open the app", href: "https://studyflow-st.vercel.app" },
       { label: "Code", href: "https://github.com/Davinchigh/studyflow" },
     ],
   },
