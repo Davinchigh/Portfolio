@@ -38,8 +38,8 @@ export const QUESTIONS: { question: string; expect: string[] }[] = [
   { question: "apps I can try right now", expect: ["build:masterclass", "build:promptmastery", "build:the-climb"] },
   { question: "fashion brand website", expect: ["side:lizab-house-of-fashion"] },
   { question: "gardening website he designed", expect: ["design:glee-garden"] },
-  { question: "university hall website", expect: ["design:elizabeth-sey-hall", "design:jean-nelson-aka-hall"] },
-  { question: "what has the road taught him?", expect: ["lesson:start-before-you-feel-ready", "lesson:rebuild-what-you-lose", "lesson:teach-what-you-learn"] },
+  { question: "university hall website", expect: ["design:jean-nelson-aka-hall"] },
+  { question: "what has the road taught him?", expect: ["lesson:start-before-you-feel-ready", "lesson:teach-what-you-learn", "lesson:never-stop-learning"] },
 ]
 
 export type Evaluation = {

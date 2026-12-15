@@ -24,12 +24,12 @@ function Status() {
 function Fork() {
   const { setMode } = useVisitor()
   const paths = [
-    { mode: "recruiter" as const, label: "I'm hiring", note: "Show me the work first" },
+    { mode: "recruiter" as const, label: "Yes, I'm hiring", note: "Show me the work first" },
     { mode: "explorer" as const, label: "Just looking around", note: "Show me the story" },
   ]
   return (
     <div className="mt-10">
-      <p className="text-sm text-muted-foreground">How would you like to walk it?</p>
+      <p className="text-sm text-muted-foreground">Are you hiring?</p>
       <div className="relative mt-4 max-w-xl pl-10">
         <svg aria-hidden="true" viewBox="0 0 40 150" preserveAspectRatio="none" className="absolute left-0 top-0 h-full w-10 text-route">
           <path d="M2 0 V18 C2 34 14 37 38 37" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />

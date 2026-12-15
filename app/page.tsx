@@ -35,7 +35,7 @@ export default function Home() {
               <Section
                 id="work"
                 eyebrow={<ForMode recruiter="The proof" explorer="What I made along the way" />}
-                title={<ForMode recruiter="Work I've shipped" explorer="Things I've built" />}
+                title={<ForMode recruiter="Work I've shipped" explorer="Projects I've worked on" />}
                 intro="What the problem was, what I did, and how it turned out."
                 aside={
                   <Link href="/projects" className="link inline-flex min-h-11 items-center text-sm">

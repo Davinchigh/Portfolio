@@ -155,7 +155,7 @@ export const work: Work[] = [
     image: "/images/cravebox.webp",
     imageDark: "/images/cravebox-dark.webp",
     imageAlt: "CraveBox cake builder: a two-tier white cake with pearl borders and berries in a 3D view, beside controls for shape, tiers, width and height",
-    links: [{ label: "Visit the bakery", href: "https://cravebox-sxfx.netlify.app" }],
+    links: [{ label: "Visit the bakery", href: "https://cravebox-k.netlify.app" }],
   },
   {
     slug: "shoptally",
@@ -166,8 +166,8 @@ export const work: Work[] = [
     role: "Built a React and TypeScript app on a FastAPI REST API (Postgres on the live demo, MySQL in Docker and CI): sales that can never oversell, MoMo prompts at the till through Paystack (test mode) that record a sale only once the money is confirmed, and a matcher that pairs every statement payment with a sale.",
     outcome: "Flags missing, short, duplicate and unexplained payments in plain language. 101 backend tests, run in GitHub Actions against a real MySQL service, and crashes are reported to Sentry with customers' phone numbers masked.",
     tags: ["React", "TypeScript", "FastAPI", "PostgreSQL", "MySQL", "Paystack", "CI"],
-    image: "/images/shoptally.webp",
-    imageAlt: "ShopTally reconciliation screen comparing recorded MoMo sales with the statement, listing a wrong amount, a missing payment and an unrecorded payment",
+    image: "/images/shoptally-live.jpg",
+    imageAlt: "ShopTally sign-in page with illustrated shop products and a button to walk into the demo shop",
     links: [{ label: "Try the demo shop", href: "https://shop-tally-v2.vercel.app" }, { label: "Code", href: "https://github.com/Davinchigh/ShopTallyV2" }],
   },
   {
@@ -361,15 +361,6 @@ export const builds = [
 
 export const designs = [
   {
-    slug: "elizabeth-sey-hall",
-    title: "Elizabeth Sey Hall",
-    note: "University of Ghana",
-    summary: "A site for the hall bringing tours, how to apply, maintenance requests and contact into one place.",
-    image: "/images/elizabeth-sey-hall.webp",
-    imageAlt: "Elizabeth Sey Hall website home page with the headline 'Your home away from home'",
-    href: "https://www.figma.com/design/ZwUFDBPZLJhf5XUMHLfz8g/Group-56?m=auto&t=UIMTuwtGlRWXeWXV-6",
-  },
-  {
     slug: "glee-garden",
     title: "Glee Garden",
     note: "Brand, logo and website",
@@ -384,8 +375,8 @@ export const designs = [
     title: "Jean Nelson Aka Hall",
     note: "Unofficial hall guide",
     summary: "A guide to my old hall for freshers, parents and old royals, with a scroll-through 3D clay model of the hall: the way in, the namesake, a room, hall week and the conference room, with every fact sourced.",
-    image: "/images/jean-nelson-aka-hall.webp",
-    imageAlt: "Walking through a clay model of Jean Nelson Aka Hall: a room with bunk beds, desks and a ceiling fan, beside a glass caption card reading 'Four to a room, with its own bathroom'",
+    image: "/images/jean-nelson-aka-hall-live.jpg",
+    imageAlt: "Jean Nelson Aka Hall guide home page, showing the hall building and links to walk through the hall",
     href: "https://jean-nelson-aka-hall.vercel.app",
     linkLabel: "Live site",
   },
@@ -645,11 +636,11 @@ export const lessons = [
     line: "My first database job was a volunteer post at a supermarket. Three years later I was leading a team.",
   },
   {
-    title: "Rebuild what you lose",
-    line: "I lost my laptop and every college project on it. So I rebuilt them, and they came back better.",
-  },
-  {
     title: "Teach what you learn",
     line: "After earning a prompt engineering certificate, I trained my team on it. You learn a thing twice when you teach it.",
+  },
+  {
+    title: "Never stop learning",
+    line: "I keep taking on unfamiliar tools and putting them to work, from SAP training and software testing to building apps with React and FastAPI.",
   },
 ]

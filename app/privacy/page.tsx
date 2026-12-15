@@ -50,7 +50,7 @@ export default function PrivacyPage() {
           <h2 className="text-lg font-medium text-foreground">Remembering how you read</h2>
           <ul className="mt-2 list-disc space-y-2 pl-5">
             <li>
-              If you pick &quot;I&apos;m hiring&quot; or &quot;just looking around&quot;, your browser keeps that choice (in local
+              If you pick &quot;Yes, I&apos;m hiring&quot; or &quot;just looking around&quot;, your browser keeps that choice (in local
               storage, not a cookie) so the page opens the same way next time. It never leaves your device, and clearing
               your browser data removes it.
             </li>

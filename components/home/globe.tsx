@@ -267,9 +267,8 @@ export function Globe() {
               </>
             )}
             <p className="text-foreground">
-              {mode === "recruiter"
-                ? "Every stop on this road added something: data, testing, teaching, then AI. I'd like the next one to be with you."
-                : "A few years ago I was a statistics student with a lot of curiosity and no plan. If that road led here, yours can lead somewhere good too."}
+              I build tools around practical tasks: tracking sales, planning study, testing software and automating repeated work.
+              Browse the projects below or get in touch if you&apos;re hiring.
             </p>
           </div>
           <HandNote arrow="none" className="mt-8 -rotate-2 text-xl">
