@@ -164,11 +164,27 @@ export const work: Work[] = [
     hook: "A till that sends MoMo payment prompts, and reconciliation for small shops.",
     problem: "A shop can take dozens of MoMo payments a day, and owners check them against their sales by hand, so short payments and forgotten sales slip through.",
     role: "Built a React and TypeScript app on a FastAPI REST API (Postgres on the live demo, MySQL in Docker and CI): sales that can never oversell, MoMo prompts at the till through Paystack (test mode) that record a sale only once the money is confirmed, and a matcher that pairs every statement payment with a sale.",
-    outcome: "Flags missing, short, duplicate and unexplained payments in plain language. 101 backend tests, run in GitHub Actions against a real MySQL service, and crashes are reported to Sentry with customers' phone numbers masked.",
+    outcome: "Flags missing, short, duplicate and unexplained payments in plain language. 102 backend tests, run in GitHub Actions against a real MySQL service, and crashes are reported to Sentry with customers' phone numbers masked.",
     tags: ["React", "TypeScript", "FastAPI", "PostgreSQL", "MySQL", "Paystack", "CI"],
     image: "/images/shoptally-live.jpg",
     imageAlt: "ShopTally sign-in page with illustrated shop products and a button to walk into the demo shop",
     links: [{ label: "Try the demo shop", href: "https://shop-tally-v2.vercel.app" }, { label: "Code", href: "https://github.com/Davinchigh/ShopTallyV2" }],
+  },
+  {
+    slug: "opspilot",
+    org: "Personal project, AI operations",
+    title: "OpsPilot",
+    hook: "An AI operations desk for small businesses: it sorts messages, drafts replies and waits for a person to approve.",
+    problem: "Small businesses answer the same customer questions all day, and an unchecked AI reply can invent a price or miss an allergy warning.",
+    role: "Built a Python pipeline that triages each message, finds the facts with BM25 search, drafts a reply with its sources and checks it for prompt injection, unsupported prices and sensitive topics. Model output is validated, with one repair attempt and a rules fallback, and phone numbers and emails are masked first.",
+    outcome: "Nothing is sent without approval. On 22 synthetic test cases, intent accuracy was 0.86 with rules and 0.91 with Gemini, but the model missed some messages that needed a person, so approval stays. Minimum scores are enforced in GitHub Actions. The public demo uses the rules engine only, with no AI model.",
+    tags: ["Python", "Gemini API", "BM25", "Guardrails", "Evaluation", "MCP"],
+    image: "/images/opspilot.webp",
+    imageAlt: "OpsPilot review desk: a customer asks if banana bread is nut free, with a drafted allergy reply, a warning that the message is flagged, reject and approve buttons, and a timeline of each step",
+    links: [
+      { label: "Try the demo", href: "https://opspilot-nu.vercel.app" },
+      { label: "Code", href: "https://github.com/Davinchigh/opspilot" },
+    ],
   },
   {
     slug: "studyflow",
@@ -612,7 +628,7 @@ export const road = [
 
 /** For recruiters: the skills to scan for, each backed by a project on the page. */
 export const coreSkills = [
-  "LLM apps with Claude and the Anthropic API",
+  "LLM apps with the Claude and Gemini APIs",
   "Retrieval and evaluation (keyword search)",
   "Workflow automation and agents (n8n, MCP)",
   "TypeScript, React and Next.js",
@@ -625,7 +641,7 @@ export const coreSkills = [
 /** For recruiters: what you get, backed by the work further down the page. */
 export const proof = [
   { title: "I ship working things", line: "Live apps, tested code and a card game heading to print, all linked below." },
-  { title: "I test properly", line: "Led software, AI and beta testing on a learning platform, and write tests for my own code." },
+  { title: "I test properly", line: "Beta-tested a learning platform with manual test cases and defect reports, and write tests for my own code." },
   { title: "I make tech learnable", line: "Built SAP courses and simulations, then taught my team prompt engineering." },
 ]
 
@@ -633,7 +649,7 @@ export const proof = [
 export const lessons = [
   {
     title: "Start before you feel ready",
-    line: "My first database job was a volunteer post at a supermarket. Three years later I was leading a team.",
+    line: "My first database job was an apprenticeship, helping a supermarket move online. Months later I was leading a team at CodeRaccoon.",
   },
   {
     title: "Teach what you learn",

@@ -5,7 +5,7 @@ import { certifications, degree, person, roles, socials, stack, work } from "@/l
 
 export const metadata: Metadata = { title: "Resume | Benedict Frimpong Boateng" }
 
-const RESUME_PROJECTS = ["cravebox", "shoptally", "studyflow", "ai-test-case-generator"]
+const RESUME_PROJECTS = ["cravebox", "opspilot", "shoptally", "studyflow", "ai-test-case-generator"]
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"]
 const label = (v: string) => (v === "present" || /^\d{4}$/.test(v) ? v : `${MONTHS[Number(v.split("-")[1]) - 1]} ${v.split("-")[0]}`)
