@@ -3,6 +3,8 @@
  * Keep slugs stable: they are used as page anchors and as search document ids.
  */
 
+import { QUESTIONS } from "@/lib/recall/eval"
+
 export type Work = {
   slug: string
   org: string
@@ -147,7 +149,7 @@ export const work: Work[] = [
     hook: "Ask this portfolio a question and get the passage that answers it, with its source.",
     problem: "A portfolio makes the reader hunt. A recruiter with one question, such as 'has he led a team?', should not have to scroll for it.",
     role: "Built the retrieval half of a RAG system from scratch: a BM25 index over everything on this site, with stemming, synonyms and title weighting, plus an evaluation set that scores it.",
-    outcome: "Answers from this site's own content, in your browser. Its page shows a live score on 35 test questions, recomputed on every build with the misses listed, and 10 tests cover the ranking and the score.",
+    outcome: `Answers from this site's own content, in your browser. Its page shows a live score on ${QUESTIONS.length} test questions, recomputed on every build with the misses listed, and 10 tests cover the ranking and the score.`,
     tags: ["TypeScript", "Information retrieval", "BM25", "Evaluation"],
     image: "/images/recall.webp",
     imageAlt: "Recall search page: the question 'has he led a team?' with the matching passage from the CodeRaccoon role highlighted, its source link, and the evaluation scores below",
