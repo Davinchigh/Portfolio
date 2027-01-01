@@ -5,7 +5,8 @@ import "@fontsource/cinzel/400.css"
 import "@fontsource/cinzel/700.css"
 import "@fontsource/eb-garamond/400.css"
 import "@fontsource/eb-garamond/400-italic.css"
-import { madeWith, phases, philosophy, specials, suits, tokenTiers, wilds, zeroStats, type Tag, type ZeroCard } from "@/content"
+import { Card } from "@/components/projects/zero-card"
+import { madeWith, phases, philosophy, specials, suits, tokenTiers, wilds, zeroStats, type Tag } from "@/content"
 import "./zero.css"
 
 export const metadata: Metadata = {
@@ -20,24 +21,6 @@ const tagLabel: Record<Tag, string> = {
   power: "Power",
   punishment: "Punishment",
   chaos: "Chaos",
-}
-
-function Card({ card, size = "md" }: { card: ZeroCard; size?: "md" | "sm" }) {
-  return (
-    <figure className={`zcard zcard-${card.tone} ${size === "sm" ? "zcard-sm" : ""}`}>
-      <div className="zcard-face" aria-hidden="true">
-        <span className="zcard-corner tl">{card.symbol}</span>
-        <span className="zcard-symbol">{card.symbol}</span>
-        <span className="zcard-label">{card.name}</span>
-        <span className="zcard-corner br">{card.symbol}</span>
-        <span className="zcard-band">ZERO · Ω</span>
-      </div>
-      <figcaption>
-        <span className="zcard-name">{card.name}</span>
-        <span className="zcard-effect">{card.effect}</span>
-      </figcaption>
-    </figure>
-  )
 }
 
 export default function ZeroPage() {
