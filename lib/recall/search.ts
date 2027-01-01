@@ -1,10 +1,15 @@
 /**
- * Recall: a small search engine. BM25 ranking over short passages, with light stemming,
- * a synonym table for query expansion and extra weight for words in a passage's title.
+ * Recall: a small search engine. BM25 ranking over short passages, with extra weight for
+ * words in a passage's title. Stemming and synonyms live in text.ts.
  * It is the retrieval half of a RAG system, with no model in the loop: every answer is a
  * passage that exists, shown with where it came from.
  */
 
+import { SYNONYMS, tokenize } from "./text"
+
+export { stem, tokenize } from "./text"
+
+/** One searchable passage, built from site content. */
 export type Doc = {
   id: string
   /** What kind of thing this is: role, project, certificate and so on. */
@@ -14,71 +19,7 @@ export type Doc = {
   href: string
 }
 
-const STOP = new Set(
-  "a an the and or but if so to of in on at for from by with is are was were be been am i me my we our you your he she his her him it its this that these those as do does did have has had not no can could would should will just what which who whom when where how why any some there about into than then also tell show give know".split(
-    " ",
-  ),
-)
-
-/** "manage" and "managed" should meet: both end up as "manag". */
-function dropE(word: string) { return (word.length > 4 && word.endsWith("e") ? word.slice(0, -1) : word) }
-
-const IRREGULAR: Record<string, string> = { taught: "teach", led: "lead", built: "build", wrote: "write", written: "write", ran: "run", made: "make" }
-
-/** Words that should find each other. Each group is expanded in both directions. */
-const SYNONYM_GROUPS = [
-  ["job", "role", "work", "position", "employment", "career", "experience"],
-  ["ai", "llm", "claude", "prompt", "gpt", "machine", "ml"],
-  ["test", "qa", "quality", "defect", "bug"],
-  ["lead", "manage", "led", "leadership", "manager", "team"],
-  ["teach", "train", "course", "learning", "lesson", "tutor", "education"],
-  ["database", "sql", "mysql", "postgres", "odoo", "data"],
-  ["design", "ui", "ux", "figma", "brand", "logo"],
-  ["certificate", "certification", "certified", "qualification", "credential"],
-  ["school", "university", "degree", "study", "legon", "education"],
-  ["automation", "automate", "workflow", "pipeline"],
-  ["game", "card", "zero"],
-  ["contact", "email", "reach", "hire", "available", "availability"],
-  ["frontend", "react", "typescript", "javascript", "next"],
-  ["backend", "api", "fastapi", "server", "python", "java"],
-  ["forecast", "statistics", "analysis", "series", "model"],
-  ["search", "retrieval", "rag", "bm25"],
-  ["shop", "store", "supermarket", "retail", "stock", "inventory"],
-  ["sap", "erp", "consultant", "consulting"],
-  ["volunteer", "community", "youth", "church"],
-]
-
-const SYNONYMS = new Map<string, string[]>()
-for (const group of SYNONYM_GROUPS) {
-  const stems = group.map(stem)
-  for (const word of stems) SYNONYMS.set(word, [...new Set([...(SYNONYMS.get(word) ?? []), ...stems.filter((w) => w !== word)])])
-}
-
-/** A deliberately small stemmer: enough to match "tested", "testing" and "tests". */
-export function stem(word: string): string {
-  if (IRREGULAR[word]) return IRREGULAR[word]
-  if (word.length <= 3) return word
-  for (const [suffix, replacement] of [
-    ["ies", "y"],
-    ["ing", ""],
-    ["ed", ""],
-    ["es", ""],
-    ["s", ""],
-  ] as const) {
-    if (word.endsWith(suffix) && word.length - suffix.length >= 3) return dropE(word.slice(0, -suffix.length) + replacement)
-  }
-  return dropE(word)
-}
-
-export function tokenize(text: string): string[] {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9+#. ]+/g, " ")
-    .split(/[\s.]+/)
-    .filter((w) => w.length > 1 && !STOP.has(w))
-    .map(stem)
-}
-
+/** Precomputed term statistics for a set of documents. */
 export type Index = {
   docs: Doc[]
   /** Term frequencies per document. */
@@ -89,8 +30,12 @@ export type Index = {
   documentFrequency: Map<string, number>
 }
 
+/** Title words are repeated this many times so a match in the title ranks higher. */
 const TITLE_WEIGHT = 3
 
+/**
+ * Builds an index over the given passages. Call once per corpus; search() reuses the result.
+ */
 export function buildIndex(docs: Doc[]): Index {
   const frequencies: Index["frequencies"] = []
   const lengths: number[] = []
@@ -107,6 +52,7 @@ export function buildIndex(docs: Doc[]): Index {
   return { docs, frequencies, lengths, averageLength, documentFrequency }
 }
 
+/** One ranked result, with the sentence that matched best and the stemmed terms that hit. */
 export type Hit = {
   doc: Doc
   score: number
@@ -121,6 +67,10 @@ const B = 0.75
 /** Expanded terms count for less than the words actually typed. */
 const SYNONYM_WEIGHT = 0.35
 
+/**
+ * Ranks passages against a query with BM25. Typed words weigh more than synonyms.
+ * An empty query, or one that is only stop words, returns no hits.
+ */
 export function search(index: Index, query: string, limit = 3): Hit[] {
   const typed = [...new Set(tokenize(query))]
   if (typed.length === 0) return []
@@ -145,6 +95,7 @@ export function search(index: Index, query: string, limit = 3): Hit[] {
   return hits.sort((a, b) => b.score - a.score).slice(0, limit)
 }
 
+/** Picks the sentence in a passage that shares the most weighted query terms. */
 function bestSentence(text: string, weights: Map<string, number>): string {
   const sentences = text.split(/(?<=[.!?])\s+/).filter(Boolean)
   let best = sentences[0] ?? text
@@ -164,7 +115,5 @@ function bestSentence(text: string, weights: Map<string, number>): string {
 /** Splits text into pieces, marking the words that match the query so a UI can highlight them. */
 export function highlight(text: string, matched: string[]): { text: string; hit: boolean }[] {
   const terms = new Set(matched)
-  return text
-    .split(/(\s+)/)
-    .map((piece) => ({ text: piece, hit: tokenize(piece).some((t) => terms.has(t)) }))
+  return text.split(/(\s+)/).map((piece) => ({ text: piece, hit: tokenize(piece).some((t) => terms.has(t)) }))
 }
