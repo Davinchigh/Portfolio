@@ -21,8 +21,10 @@ const KINDS: { id: Kind; label: string; samples: { label: string; text: string }
   { id: "invoice", label: "Invoice intake", samples: SAMPLE_INVOICES, hint: "Edit the numbers and watch the check catch it" },
 ]
 
+/** Formats a duration for the run view. */
 const ms = (n: number) => (n < 1000 ? `${Math.round(n)} ms` : `${(n / 1000).toFixed(1)} s`)
 
+/** Live Flowline demo. */
 export function FlowlineDemo() {
   const [kind, setKind] = useState<Kind>("support")
   const [text, setText] = useState(SAMPLE_MESSAGES[0].text)

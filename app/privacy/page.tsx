@@ -1,3 +1,7 @@
+/**
+ * Privacy page: what the site does with visitor data, in plain words.
+ */
+
 import type { Metadata } from "next"
 import { person } from "@/content"
 
@@ -8,6 +12,7 @@ export const metadata: Metadata = {
 
 const updated = "28 October 2026"
 
+/** Privacy page body. */
 export default function PrivacyPage() {
   return (
     <main className="wrap max-w-2xl pb-24 pt-28 sm:pt-32">

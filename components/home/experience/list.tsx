@@ -10,6 +10,7 @@ import { ChevronDown } from "lucide-react"
 import { range, sorted } from "./dates"
 import { Initials } from "./initials"
 
+/** Accordion list of roles, newest first. */
 export function ListView() {
   const [open, setOpen] = useState<string | null>("coderaccoon")
   return (

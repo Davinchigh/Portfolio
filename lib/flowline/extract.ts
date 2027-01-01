@@ -11,6 +11,7 @@ export type Entities = {
 
 const unique = <T>(items: T[]) => [...new Set(items)]
 
+/** Finds emails, phones, amounts, order ids, dates and urgency words in free text. */
 export function extractEntities(text: string): Entities {
   const emails = unique(text.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) ?? []).map((e) => e.toLowerCase())
 
@@ -55,8 +56,10 @@ export type Invoice = {
   total: number | null
 }
 
+/** Rounds money to two decimal places so totals compare cleanly. */
 const cents = (n: number) => Math.round(n * 100) / 100
 
+/** Reads a plain-text invoice into vendor, dates, lines and totals. */
 export function parseInvoice(text: string): Invoice {
   const field = (pattern: RegExp) => text.match(pattern)?.[1]?.trim() ?? null
   const amount = (pattern: RegExp) => {

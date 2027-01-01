@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * Site navbar: wordmark, page links, view switch on the home page, theme toggle and the mobile menu.
+ */
+
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -49,6 +53,7 @@ const links = [
   { label: "Contact", href: "/#contact" },
 ]
 
+/** Site navbar. */
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)

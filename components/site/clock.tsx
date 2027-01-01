@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * Live Accra clock used in the hero and footer.
+ */
+
 import { useEffect, useState } from "react"
 import { person } from "@/content"
 

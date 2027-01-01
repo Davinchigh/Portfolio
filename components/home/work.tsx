@@ -1,3 +1,7 @@
+/**
+ * Project write-ups: a full case study, a grid card, and a marquee card.
+ */
+
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { ThemedShot } from "@/components/site/themed-shot"
@@ -69,6 +73,7 @@ export function CaseStudy({ item, index, headingLevel = "h3" }: { item: WorkItem
   )
 }
 
+/** Image fit for a project screenshot: contain, ZERO mark, or cover. */
 const shotClass = (item: WorkItem) =>
   item.contain ? "bg-white object-contain p-3" : item.slug === "zero" ? "object-contain" : "object-cover object-top"
 

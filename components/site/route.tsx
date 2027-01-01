@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * The route line down the home page, and the stop marker for each section.
+ */
+
 import { createContext, useContext, useEffect, useRef, useState } from "react"
 
 /**
@@ -12,6 +16,7 @@ import { createContext, useContext, useEffect, useRef, useState } from "react"
  */
 const RailContext = createContext(false)
 
+/** Draws the route line and fills it as the reader scrolls. */
 export function Rail({ children }: { children: React.ReactNode }) {
   const box = useRef<HTMLDivElement>(null)
   const fill = useRef<HTMLDivElement>(null)

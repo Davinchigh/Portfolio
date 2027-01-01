@@ -5,6 +5,7 @@
 import { Check, Minus, X } from "lucide-react"
 import type { StepStatus } from "@/lib/flowline/engine"
 
+/** Icon for a step's current status. */
 export function StatusDot({ status }: { status: StepStatus }) {
   const base = "relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-300"
   if (status === "succeeded")

@@ -10,6 +10,7 @@ const STOP = new Set(
   ),
 )
 
+/** Lowercases, drops stop words, and keeps tokens longer than one character. */
 export function tokenize(text: string): string[] {
   return text
     .toLowerCase()
@@ -31,6 +32,7 @@ export type Model = {
   examples: number
 }
 
+/** Fits a naive Bayes model on labelled examples. */
 export function train(examples: Example[]): Model {
   const docs: Model["docs"] = {}
   const totals: Model["totals"] = {}
@@ -57,6 +59,7 @@ export type Prediction = {
   evidence: string[]
 }
 
+/** Labels text and returns scores plus the words that decided it. */
 export function predict(model: Model, text: string): Prediction {
   const words = tokenize(text)
   const logWord = (label: string, word: string) =>

@@ -1,3 +1,7 @@
+/**
+ * Evaluation set for Recall: questions a visitor might ask, and the passages that should answer them.
+ */
+
 import { buildIndex, search, type Doc } from "./search"
 
 /**
@@ -53,6 +57,7 @@ export type Evaluation = {
   misses: { question: string; got: string[] }[]
 }
 
+/** Scores search against QUESTIONS and lists the misses. */
 export function evaluate(docs: Doc[]): Evaluation {
   const index = buildIndex(docs)
   let top1 = 0

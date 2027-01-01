@@ -1,11 +1,16 @@
 "use client"
 
+/**
+ * Light and dark toggle. Uses a view transition centred on the button.
+ */
+
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useEffect, useState } from "react"
 import { flushSync } from "react-dom"
 import { withViewTransition } from "@/components/site/motion"
 
+/** Button that switches light and dark mode. */
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)

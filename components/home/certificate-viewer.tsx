@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * Opens a certificate in a dialog, with PDF and verify links when they exist.
+ */
+
 import { useRef } from "react"
 import { ArrowUpRight, Award, Download, X } from "lucide-react"
 import type { CertificateDoc } from "@/content"

@@ -1,9 +1,14 @@
 "use client"
 
+/**
+ * Home page lessons: three notes from the road, with a decorative scroll band.
+ */
+
 import { ReadAlong, ScrollBand, useScrollProgress } from "@/components/site/kinetic"
 import { Section } from "@/components/site/section"
 import { lessons } from "@/content"
 
+/** One lesson card whose sentence lights up as it scrolls. */
 function Lesson({ title, line, index }: { title: string; line: string; index: number }) {
   const ref = useScrollProgress<HTMLLIElement>()
   return (
@@ -15,6 +20,7 @@ function Lesson({ title, line, index }: { title: string; line: string; index: nu
   )
 }
 
+/** Lessons section on the home page. */
 export function Lessons() {
   const titles = lessons.map((l) => l.title)
   return (

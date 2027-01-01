@@ -1,3 +1,7 @@
+/**
+ * Shared frame for a project that runs on this site: header, demo, then notes.
+ */
+
 import Link from "next/link"
 import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import type { ReactNode } from "react"
@@ -37,6 +41,7 @@ export function ProjectPage({
   )
 }
 
+/** Three short notes on how a project works. */
 export function Notes({ items }: { items: { title: string; body: ReactNode }[] }) {
   return (
     <section className="mt-20" aria-label="How it works">

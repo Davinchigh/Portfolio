@@ -15,8 +15,10 @@ import { Stop } from "@/components/site/route"
 import { useVisitor } from "@/components/visitor"
 import { ACCRA, HOME_TZ, clock, countryName, facing, gap, offset, project, type Here } from "./globe/place"
 
+/** Highlights a fact in the globe copy. */
 const Hi = ({ children }: { children: React.ReactNode }) => <span className="text-foreground">{children}</span>
 
+/** Globe section: local times, Accra weather, and the spinning canvas. */
 export function Globe() {
   const canvas = useRef<HTMLCanvasElement>(null)
   const youDot = useRef<HTMLSpanElement>(null)

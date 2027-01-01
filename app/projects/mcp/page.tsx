@@ -1,3 +1,7 @@
+/**
+ * MCP project page: how to connect, a live console, and the six tools.
+ */
+
 import type { Metadata } from "next"
 import { Notes, ProjectPage } from "@/components/projects/project-page"
 import { McpDemo } from "@/components/projects/mcp-demo"
@@ -8,6 +12,7 @@ export const metadata: Metadata = {
   description: "Connect Claude or any MCP client to this site and ask it about my work. Six read-only tools over the site's own data, live at /api/mcp.",
 }
 
+/** MCP project page. */
 export default function McpPage() {
   return (
     <ProjectPage

@@ -1,3 +1,7 @@
+/**
+ * COVID-19 weekly series helpers: week labels, fold forecasts, and a simple smoothing back-test.
+ */
+
 import data from "./data.json"
 
 /**
@@ -15,12 +19,15 @@ const START = Date.parse(`${data.start}T00:00:00Z`)
 const FULL = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
 const SHORT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })
 
+/** UTC date of week index i, counting from the series start. */
 export const weekDate = (i: number) => new Date(START + i * WEEK)
+/** Human label for week index i. */
 export const weekLabel = (i: number, short = false) => (short ? SHORT : FULL).format(weekDate(i))
 
 /** Index of the first week a fold forecasts. Everything before it is what the model was allowed to see. */
 export const foldStart = (fold: number) => data.firstOrigin + fold * data.horizon
 
+/** The four forecast weeks for one model and fold, with the reported values. */
 export function foldForecast(model: number, fold: number) {
   const at = fold * data.horizon
   const m = data.models[model]

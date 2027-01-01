@@ -10,6 +10,7 @@ import { Pause, Play } from "lucide-react"
 import { covid, foldForecast, foldStart, weekDate, weekLabel } from "@/lib/covid/backtest"
 import { CHOICES, LAST, LOOKBACK, OPENING_FOLD, PAST, SUBJECT, n, ticks, useWidth } from "./chart"
 
+/** Interactive forecast explorer. */
 export function CovidExplorer() {
   const [model, setModel] = useState(1)
   const [fold, setFold] = useState(OPENING_FOLD)
@@ -119,6 +120,7 @@ export function CovidExplorer() {
 
 type Week = ReturnType<typeof foldForecast>[number]
 
+/** Legend, or the hovered week's numbers. */
 function Readout({ week, weeks, inside }: { week: number | null; weeks: Week[]; inside: number }) {
   const f = week === null ? undefined : weeks.find((w) => w.week === week)
   return (

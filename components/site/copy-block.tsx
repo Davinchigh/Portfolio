@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * Copyable command block with one version per operating system.
+ */
+
 import { useId, useState } from "react"
 import { Check, Copy } from "lucide-react"
 

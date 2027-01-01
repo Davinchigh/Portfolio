@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * Image that eases into focus after it loads. Visible without JavaScript.
+ */
+
 import { useEffect, useRef, type ImgHTMLAttributes } from "react"
 
 /**

@@ -1,3 +1,7 @@
+/**
+ * Returns Accra and a coarse visitor city for the globe. Nothing is stored.
+ */
+
 import { NextResponse, type NextRequest } from "next/server"
 
 /**
@@ -16,8 +20,10 @@ const HOME = { city: "Accra", country: "GH", lat: 5.6037, lon: -0.187, timeZone:
 
 type Place = { city: string; country?: string; lat: number; lon: number; tempC?: number | null; timeZone?: string }
 
+/** Rounds a coordinate to one decimal place, about 10 km. */
 const round1 = (n: number) => Math.round(n * 10) / 10
 
+/** Fetches Accra's current temperature from Open-Meteo. Cached for about 10 minutes. */
 async function accraTemperature(): Promise<number | null> {
   try {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${HOME.lat}&longitude=${HOME.lon}&current=temperature_2m`
@@ -32,6 +38,7 @@ async function accraTemperature(): Promise<number | null> {
   }
 }
 
+/** Decodes a header value, or returns it unchanged if it is not valid encoding. */
 function safeDecode(v: string | null) {
   if (!v) return null
   try {
@@ -41,6 +48,7 @@ function safeDecode(v: string | null) {
   }
 }
 
+/** Returns Accra and, when the host knows it, the visitor's coarse city. */
 export async function GET(req: NextRequest) {
   const h = req.headers
   const lat = Number(h.get("x-vercel-ip-latitude"))

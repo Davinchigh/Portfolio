@@ -1,3 +1,7 @@
+/**
+ * Shared section frame: stop on the route, heading, optional intro, then the body.
+ */
+
 import type { ReactNode } from "react"
 import { Reveal } from "@/components/site/motion"
 import { Stop } from "@/components/site/route"

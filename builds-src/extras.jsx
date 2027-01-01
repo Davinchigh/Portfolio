@@ -1,3 +1,7 @@
+/**
+ * Masterclass extras: illustrations, activities and quick checks, spliced in before the app mounts.
+ */
+
 // ═══════════════════════════════════════════════════════════════════════════════
 // LESSON EXTRAS: illustrations, interactive activities and a quick check per lesson.
 // Built like Rise 360 blocks: every lesson asks the learner to do something before moving on.
@@ -7,6 +11,7 @@
 // ---------- Illustrations (inline SVG, self-contained, each with a text alternative) ----------
 const FIG_TEXT = "var(--ink)", FIG_MUTED = "var(--muted)", FIG_LINE = "rgb(var(--fg-rgb) / 0.14)";
 
+/** Illustration frame with a caption and a text alternative. */
 function Figure({ alt, caption, children, color }) {
   return (
     <figure style={{ margin: "22px 0", padding: 18, borderRadius: 14, background: "var(--card)", boxShadow: "var(--lift)", border: `1px solid ${color}26` }}>
@@ -18,6 +23,7 @@ function Figure({ alt, caption, children, color }) {
     </figure>
   );
 }
+/** Labelled box used in the lesson diagrams. */
 const Box = ({ x, y, w, h, label, sub, color, filled }) => (
   <g>
     <rect x={x} y={y} width={w} height={h} rx="12" fill={filled ? color + "26" : "rgb(var(--fg-rgb) / 0.03)"} stroke={filled ? color : FIG_LINE} />
@@ -25,6 +31,7 @@ const Box = ({ x, y, w, h, label, sub, color, filled }) => (
     {sub && <text x={x + w / 2} y={y + h / 2 + 15} textAnchor="middle" fill={FIG_MUTED} fontSize="11">{sub}</text>}
   </g>
 );
+/** Arrow between two points in a lesson diagram. */
 const Arrow = ({ x1, y1, x2, y2, color }) => (
   <g stroke={color} strokeWidth="2" fill="none">
     <line x1={x1} y1={y1} x2={x2} y2={y2} />
@@ -399,6 +406,7 @@ let MANIFEST = null;
 const manifestReady = fetch("audio/manifest.json").then(r => (r.ok ? r.json() : null)).then(m => (MANIFEST = m)).catch(() => null);
 const fmtT = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
+/** Audio player for one lesson's narration. */
 function Narration({ lessonId, color }) {
   const [ready, setReady] = useState(!!MANIFEST);
   const [playing, setPlaying] = useState(false);

@@ -1,3 +1,7 @@
+/**
+ * Next.js config: security headers, image handling, and the old-path redirects.
+ */
+
 const isDev = process.env.NODE_ENV !== "production"
 
 /**

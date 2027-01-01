@@ -1,3 +1,7 @@
+/**
+ * ZERO project page: the game's rules teaser, cards, suits and tokens.
+ */
+
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
@@ -23,6 +27,7 @@ const tagLabel: Record<Tag, string> = {
   chaos: "Chaos",
 }
 
+/** ZERO project page. */
 export default function ZeroPage() {
   return (
     <main className="zero">

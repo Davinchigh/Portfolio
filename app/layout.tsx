@@ -1,3 +1,7 @@
+/**
+ * Root layout: fonts, theme, visitor mode, navbar, footer and the site guide.
+ */
+
 import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { GeistSans } from "geist/font/sans"
@@ -35,6 +39,7 @@ export const viewport: Viewport = {
 
 const visitorScript = `try{var f=new URLSearchParams(location.search).get("for");var s=localStorage.getItem("bfb-visitor");if((f&&/^[a-z0-9][a-z0-9-]{0,31}$/i.test(f.trim()))||s==="recruiter"||s==="explorer")document.documentElement.setAttribute("data-visitor","")}catch(e){}`
 
+/** Wraps every page with theme, visitor mode, chrome and the guide. */
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>

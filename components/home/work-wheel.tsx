@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * Featured work on a wheel that turns as you scroll. Falls back to a list on small screens or reduced motion.
+ */
+
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
@@ -8,6 +12,7 @@ import type { Work as WorkItem } from "@/content"
 
 const STEP = 44 // degrees between cards on the wheel
 
+/** Project links under the featured write-up. */
 function Links({ item }: { item: WorkItem }) {
   return (
     <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">

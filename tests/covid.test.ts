@@ -1,6 +1,11 @@
+/**
+ * COVID-19 data tests: the weekly series, fold bounds, published error and the naive baseline.
+ */
+
 import { describe, expect, it } from "vitest"
 import { backtest, covid, foldForecast, foldStart, weekDate } from "../lib/covid/backtest"
 
+/** Mean absolute error rebuilt from the stored forecasts, to check the published metrics. */
 const maeFromForecasts = (model: number) => {
   let sum = 0
   for (let f = 0; f < covid.folds; f++) for (const w of foldForecast(model, f)) sum += Math.abs(w.actual - w.mean)

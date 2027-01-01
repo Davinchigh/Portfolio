@@ -107,8 +107,10 @@ export function order<I>(workflow: Workflow<I>): string[][] {
   return waves
 }
 
+/** Error text from an unknown throw. */
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error))
 
+/** Runs a workflow to completion and returns every step's record. */
 export async function runWorkflow<I>(workflow: Workflow<I>, input: I, options: RunOptions = {}): Promise<RunResult> {
   validate(workflow)
   const now = options.now ?? (() => Date.now())

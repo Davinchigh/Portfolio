@@ -1,11 +1,16 @@
 "use client"
 
+/**
+ * Home page contact section: email, copy button, CV download and social links.
+ */
+
 import { useState } from "react"
 import { ArrowUpRight, Check, Copy } from "lucide-react"
 import { HandNote } from "@/components/site/hand-note"
 import { person, socials } from "@/content"
 import { useVisitor } from "@/components/visitor"
 
+/** Contact section at the bottom of the home page. */
 export function Contact() {
   const [copied, setCopied] = useState(false)
   const { mode, company } = useVisitor()

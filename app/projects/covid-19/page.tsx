@@ -1,3 +1,7 @@
+/**
+ * COVID-19 forecast page: the explorer, the published scores, and how to rerun the pipeline.
+ */
+
 import type { Metadata } from "next"
 import { ArrowUpRight } from "lucide-react"
 import { CovidExplorer, OwnBacktest } from "@/components/projects/covid-explorer"
@@ -14,6 +18,7 @@ export const metadata: Metadata = {
 const REPO = "https://github.com/Davinchigh/ghana-covid19-forecasting"
 const FILES = `${REPO}/blob/main`
 
+/** Shell commands to clone and rerun the COVID-19 pipeline on one operating system. */
 const commands = (activate: string, python: string) => `git clone ${REPO}.git covid-ghana
 cd covid-ghana
 ${python} -m venv .venv
@@ -49,6 +54,7 @@ const sources = [
   },
 ]
 
+/** COVID-19 project page. */
 export default function CovidPage() {
   const naive = covid.models[0].metrics.all.mae
   const best = covid.models.reduce((b, m) => (m.metrics.all.mae < b.metrics.all.mae ? m : b))

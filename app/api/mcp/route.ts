@@ -1,3 +1,7 @@
+/**
+ * HTTP entry for the MCP server. Parses JSON-RPC, enforces a size limit, and hands each message to lib/mcp.
+ */
+
 import { type NextRequest } from "next/server"
 import { handle, SERVER_INFO } from "@/lib/mcp/server"
 
@@ -16,9 +20,11 @@ const CORS = {
   "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version",
 }
 
+/** JSON response with CORS and no-store caching. */
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS } })
 
+/** CORS preflight for MCP clients. */
 export function OPTIONS() {
   return new Response(null, { status: 204, headers: CORS })
 }
@@ -28,6 +34,7 @@ export function GET() {
   return json({ ...SERVER_INFO, protocol: "MCP over Streamable HTTP. POST JSON-RPC 2.0 messages to this URL.", docs: "/projects/mcp" })
 }
 
+/** Accepts one JSON-RPC message or a small batch and returns the replies. */
 export async function POST(req: NextRequest) {
   const raw = await req.text()
   if (raw.length > MAX_BYTES) return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Request too large" } }, 413)

@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * Home page numbers, counted from content. Figures count up once when they scroll into view.
+ */
+
 import { useEffect, useRef, useState } from "react"
 import { stats } from "@/content"
 
@@ -44,6 +48,7 @@ function Count({ to, suffix }: { to: number; suffix: string }) {
   )
 }
 
+/** Four headline numbers under the hero. */
 export function Stats() {
   return (
     <section className="wrap" aria-label="In numbers">

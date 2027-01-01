@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * MCP console: connect instructions and a form that sends real JSON-RPC to /api/mcp.
+ */
+
 import { useEffect, useState } from "react"
 import { Check, Copy, Play } from "lucide-react"
 
@@ -13,6 +17,7 @@ const EXAMPLES: Example[] = [
   { label: "get_contact", method: "tools/call", params: { name: "get_contact", arguments: {} } },
 ]
 
+/** One copyable line of connect instructions. */
 function CopyLine({ text }: { text: string }) {
   const [done, setDone] = useState(false)
   return (

@@ -4,6 +4,7 @@
 
 import type { ZeroCard } from "@/content"
 
+/** One ZERO card face and its effect. */
 export function Card({ card, size = "md" }: { card: ZeroCard; size?: "md" | "sm" }) {
   return (
     <figure className={`zcard zcard-${card.tone} ${size === "sm" ? "zcard-sm" : ""}`}>

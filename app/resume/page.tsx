@@ -1,3 +1,7 @@
+/**
+ * Resume page. Reads the same content as the rest of the site, laid out for printing and scanning.
+ */
+
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { Download } from "lucide-react"
@@ -8,8 +12,11 @@ export const metadata: Metadata = { title: "Resume | Benedict Frimpong Boateng" 
 const RESUME_PROJECTS = ["lendloop", "shoptally", "opspilot", "cravebox", "studyflow", "ai-test-case-generator", "bfb-mcp"]
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"]
+/** Turns YYYY or YYYY-MM into a short month label. */
 const label = (v: string) => (v === "present" || /^\d{4}$/.test(v) ? v : `${MONTHS[Number(v.split("-")[1]) - 1]} ${v.split("-")[0]}`)
+/** Sort key so present roles come first and undated roles come last. */
 const sortKey = (v?: string) => (!v ? "0000" : v === "present" ? "9999" : v)
+/** Human date range for a resume row, or nothing when the role has no dates. */
 const datesOf = (start?: string, end?: string) => {
   if (!start) return undefined
   if (!end || start === end) return label(start)
@@ -23,6 +30,7 @@ const education = [
   { title: "ALX", detail: "AI Starter Kit", dates: "Apr to May 2025" },
 ]
 
+/** One resume section: a heading on the left, the rows on the right. */
 function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="grid gap-4 border-t py-10 md:grid-cols-12 md:gap-10">
@@ -34,6 +42,7 @@ function Block({ id, title, children }: { id: string; title: string; children: R
   )
 }
 
+/** One resume row: title, optional subtitle, optional dates, then extra detail. */
 function Row({ title, sub, dates, children }: { title: string; sub?: string; dates?: string; children?: ReactNode }) {
   return (
     <li className="grid gap-1 border-t py-5 first:border-t-0 first:pt-0 sm:grid-cols-[1fr_auto] sm:gap-x-8">
@@ -47,6 +56,7 @@ function Row({ title, sub, dates, children }: { title: string; sub?: string; dat
   )
 }
 
+/** Resume page body. */
 export default function ResumePage() {
   const ordered = [...roles].sort((a, b) => sortKey(b.start).localeCompare(sortKey(a.start)))
   return (

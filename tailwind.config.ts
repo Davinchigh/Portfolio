@@ -1,3 +1,7 @@
+/**
+ * Tailwind theme: design tokens, fonts, and the files that may contain class names.
+ */
+
 import type { Config } from 'tailwindcss'
 
 const config: Config = {

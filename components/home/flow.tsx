@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * Orders the home page sections. Recruiters see proof first; everyone else sees the story first.
+ */
+
 import { Fragment } from "react"
 import { useVisitor } from "@/components/visitor"
 
@@ -11,6 +15,7 @@ const ORDER: Record<"recruiter" | "explorer", Key[]> = {
   explorer: ["experience", "lessons", "work", "builds", "ventures", "designs", "stats", "stack", "certifications", "now"],
 }
 
+/** Renders home page sections in recruiter or explorer order. */
 export function Flow({ sections }: { sections: Record<Key, React.ReactNode> }) {
   const { mode } = useVisitor()
   const order = ORDER[mode === "recruiter" ? "recruiter" : "explorer"]

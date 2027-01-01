@@ -1,3 +1,7 @@
+/**
+ * Link preview image used by Open Graph and Twitter cards.
+ */
+
 import { ImageResponse } from "next/og"
 
 export const alt = "Benedict Frimpong Boateng, software developer and AI engineer in Accra"

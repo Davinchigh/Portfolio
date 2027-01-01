@@ -1,3 +1,7 @@
+/**
+ * Recall tests: stemming, ranking, highlighting, and the evaluation score on the real site content.
+ */
+
 import { describe, expect, it } from "vitest"
 import { corpus } from "../lib/recall/corpus"
 import { evaluate, QUESTIONS } from "../lib/recall/eval"

@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * Ask-about-me panel. Runs Recall in the browser and links each answer to its source.
+ */
+
 import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, ArrowUp, Sparkles, X } from "lucide-react"
@@ -20,6 +24,7 @@ const REWRITE: [RegExp, string][] = [
   [/(stud(y|ied)|university|degree|education|school|college)/i, "studied statistics computer science university of ghana legon"],
 ]
 
+/** Turns search hits into a guide reply, leading with the best passage. */
 function answer(hits: Hit[], question: string): Turn {
   if (hits.length === 0)
     return {

@@ -1,3 +1,7 @@
+/**
+ * Home page. The hero stays put; Flow reorders the sections for recruiters and explorers.
+ */
+
 import Link from "next/link"
 import { Builds } from "@/components/home/builds"
 import { Contact } from "@/components/home/contact"
@@ -20,6 +24,7 @@ import { ForMode } from "@/components/visitor"
 /** How many projects get the full write-up on the home page. The rest appear as cards. */
 const FEATURED = 5
 
+/** Home page: hero, then the sections in the order Flow chooses. */
 export default function Home() {
   return (
     <main>

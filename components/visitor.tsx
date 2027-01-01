@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * Visitor mode: recruiter or explorer, plus the company name from a tailored link. Stored in this browser only.
+ */
+
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react"
 import { flushSync } from "react-dom"
 import { withViewTransition } from "@/components/site/motion"
@@ -40,6 +44,7 @@ export function companyFromSlug(raw: string | null): string | null {
     .join(" ")
 }
 
+/** Reads the tailored link or saved choice, then provides visitor mode to the tree. */
 export function VisitorProvider({ children }: { children: React.ReactNode }) {
   const [mode, setModeState] = useState<Mode>("unknown")
   const [company, setCompany] = useState<string | null>(null)
@@ -75,6 +80,7 @@ export function VisitorProvider({ children }: { children: React.ReactNode }) {
   return <VisitorContext.Provider value={value}>{children}</VisitorContext.Provider>
 }
 
+/** Current visitor mode, company name, and the setter. */
 export const useVisitor = () => useContext(VisitorContext)
 
 /** Inline text that changes with the visitor. Explorer copy is also used before anyone chooses. */

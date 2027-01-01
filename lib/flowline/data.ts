@@ -1,3 +1,7 @@
+/**
+ * Flowline demo data: training messages, held-out messages, customers, paid invoices and sample inputs.
+ */
+
 import type { Example } from "./classifier"
 
 /** Labelled support messages the classifier learns from. Written by hand for this demo. */

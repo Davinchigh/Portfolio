@@ -12,7 +12,18 @@ My portfolio, built with Next.js, React, TypeScript and Tailwind CSS. Besides th
 | **Recall**: BM25 search over the site, with an evaluation set | [`lib/recall`](lib/recall) | [/projects/recall](https://benedict-frimpong-boateng.vercel.app/projects/recall) |
 | **MCP server**: the Model Context Protocol written without an SDK, with six read-only tools | [`lib/mcp`](lib/mcp) | [/projects/mcp](https://benedict-frimpong-boateng.vercel.app/projects/mcp) |
 
-Most of the site's text lives in [`lib/site.ts`](lib/site.ts).
+Most of the site's text lives in [`content/`](content). How the folders fit together is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## Where things live
+
+| Folder | Owns |
+|---|---|
+| [`content/`](content) | Copy and facts: roles, projects, certificates, stack, ZERO |
+| [`app/`](app) | Pages, metadata, and the `/api/mcp` and `/api/here` routes |
+| [`components/`](components) | UI: layout chrome, home sections, project demos, shared pieces |
+| [`lib/`](lib) | Engines: Recall, MCP, Flowline, COVID back-test |
+| [`tests/`](tests) | Checks that search, demos, MCP and image paths stay true |
+| [`builds-src/`](builds-src) | Source for the compiled course demos in `public/builds/` |
 
 ## Run it
 
@@ -21,7 +32,7 @@ Needs Node.js and pnpm (the version is set in `package.json`).
 ```bash
 pnpm install
 pnpm dev          # http://localhost:3000
-pnpm test         # Flowline, Recall and MCP tests
+pnpm test         # Flowline, Recall, MCP and COVID tests
 pnpm lint         # type check
 pnpm build
 ```

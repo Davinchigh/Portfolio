@@ -1,3 +1,7 @@
+/**
+ * Projects page: every case study, then design work and side projects.
+ */
+
 import type { Metadata } from "next"
 import { CaseStudy } from "@/components/home/work"
 import { Designs, Ventures } from "@/components/home/more-sections"
@@ -5,6 +9,7 @@ import { work } from "@/content"
 
 export const metadata: Metadata = { title: "Projects | Benedict Frimpong Boateng" }
 
+/** Projects listing page. */
 export default function ProjectsPage() {
   return (
     <main>

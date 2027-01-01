@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * Soft page glow whose hue follows the section on screen.
+ */
+
 import { useEffect } from "react"
 
 /**
@@ -11,6 +15,7 @@ const HUES: Record<string, number> = {
   experience: 38, lessons: 20, work: 185, builds: 290, started: 330, designs: 220, stack: 150, certifications: 70, now: 230, contact: 45,
 }
 
+/** Sets the page glow hue from the section in the middle of the screen. */
 export function Ambient() {
   // Sections can mount after this does (the home page orders them per visitor), so look them up on each check.
   useEffect(() => {

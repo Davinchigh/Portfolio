@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * Project screenshot that follows the theme, with a switch to compare light and dark.
+ */
+
 import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
 import { Moon, Sun } from "lucide-react"

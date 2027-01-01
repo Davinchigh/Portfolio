@@ -10,6 +10,7 @@ import { roles, type Role } from "@/content"
 import { dated, decimal, range } from "./dates"
 import { Initials } from "./initials"
 
+/** Year bars for roles that have dates. */
 export function TimelineView() {
   const [active, setActive] = useState<string>("coderaccoon")
   const [hovered, setHovered] = useState<string | null>(null)
