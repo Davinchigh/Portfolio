@@ -5,7 +5,7 @@ import "@fontsource/cinzel/400.css"
 import "@fontsource/cinzel/700.css"
 import "@fontsource/eb-garamond/400.css"
 import "@fontsource/eb-garamond/400-italic.css"
-import { madeWith, phases, philosophy, specials, suits, tokenTiers, wilds, zeroStats, type Tag, type ZeroCard } from "@/lib/zero"
+import { madeWith, phases, philosophy, specials, suits, tokenTiers, wilds, zeroStats, type Tag, type ZeroCard } from "@/content"
 import "./zero.css"
 
 export const metadata: Metadata = {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { person } from "@/lib/site"
+import { person } from "@/content"
 
 export const metadata: Metadata = {
   title: "Privacy | Benedict Frimpong Boateng",

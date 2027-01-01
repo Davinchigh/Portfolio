@@ -2,7 +2,7 @@
 
 import { ReadAlong, ScrollBand, useScrollProgress } from "@/components/site/kinetic"
 import { Section } from "@/components/site/section"
-import { lessons } from "@/lib/site"
+import { lessons } from "@/content"
 
 function Lesson({ title, line, index }: { title: string; line: string; index: number }) {
   const ref = useScrollProgress<HTMLLIElement>()

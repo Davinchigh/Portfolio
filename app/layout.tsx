@@ -9,7 +9,7 @@ import Footer from "@/components/footer"
 import { Guide } from "@/components/site/guide"
 import { Ambient } from "@/components/site/ambient"
 import { ThemeProvider } from "@/components/theme-provider"
-import { VisitorProvider } from "@/lib/visitor"
+import { VisitorProvider } from "@/components/visitor"
 
 const title = "Benedict Frimpong Boateng | Software developer and AI engineer"
 const description =

@@ -3,8 +3,8 @@
 import { useState } from "react"
 import { ArrowUpRight, Check, Copy } from "lucide-react"
 import { HandNote } from "@/components/site/hand-note"
-import { person, socials } from "@/lib/site"
-import { useVisitor } from "@/lib/visitor"
+import { person, socials } from "@/content"
+import { useVisitor } from "@/components/visitor"
 
 export function Contact() {
   const [copied, setCopied] = useState(false)

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { corpus } from "../lib/recall/corpus"
 import { evaluate, QUESTIONS } from "../lib/recall/eval"
 import { buildIndex, highlight, search, stem, tokenize } from "../lib/recall/search"
-import { work } from "../lib/site"
+import { work } from "../content"
 
 describe("claims on the project card", () => {
   it("states the real number of evaluation questions", () => {

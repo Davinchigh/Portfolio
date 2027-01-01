@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react"
 import { flushSync } from "react-dom"
 import { withViewTransition } from "@/components/site/motion"
-import { companies } from "@/lib/site"
+import { companies } from "@/content"
 
 /**
  * Who is reading the site.

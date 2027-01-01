@@ -1,7 +1,7 @@
 "use client"
 
 import { Fragment } from "react"
-import { useVisitor } from "@/lib/visitor"
+import { useVisitor } from "@/components/visitor"
 
 type Key = "stats" | "experience" | "lessons" | "work" | "ventures" | "builds" | "designs" | "stack" | "certifications" | "now"
 

@@ -5,7 +5,7 @@ import { FadeImage } from "@/components/site/fade-image"
 import { Tilt } from "@/components/site/motion"
 import { Section } from "@/components/site/section"
 import { BrandGradients, ToolIcon, brandColor } from "@/components/site/tool-icon"
-import { certifications, designs, stack, ventures } from "@/lib/site"
+import { certifications, designs, stack, ventures } from "@/content"
 
 export function Designs() {
   return (

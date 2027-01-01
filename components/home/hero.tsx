@@ -5,8 +5,8 @@ import { Clock } from "@/components/site/clock"
 import { HeroDeck } from "@/components/home/hero-deck"
 import { HandNote } from "@/components/site/hand-note"
 import { Stop } from "@/components/site/route"
-import { coreSkills, person, proof, road } from "@/lib/site"
-import { useVisitor } from "@/lib/visitor"
+import { coreSkills, person, proof, road } from "@/content"
+import { useVisitor } from "@/components/visitor"
 
 function Status() {
   return (

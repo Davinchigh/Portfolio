@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { stats } from "@/lib/site"
+import { stats } from "@/content"
 
 /** Counts up once when scrolled into view. Shows final numbers straight away with reduced motion. */
 function Count({ to, suffix }: { to: number; suffix: string }) {

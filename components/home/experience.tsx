@@ -4,8 +4,8 @@ import { useMemo, useRef, useState } from "react"
 import { ChevronDown } from "lucide-react"
 import { HandNote } from "@/components/site/hand-note"
 import { Section } from "@/components/site/section"
-import { degree, roles, type Role } from "@/lib/site"
-import { ForMode } from "@/lib/visitor"
+import { degree, roles, type Role } from "@/content"
+import { ForMode } from "@/components/visitor"
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"]
 

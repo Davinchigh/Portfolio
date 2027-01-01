@@ -5,7 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { useVisitor } from "@/lib/visitor"
+import { useVisitor } from "@/components/visitor"
 import { Wordmark } from "@/components/site/logo"
 
 /** Switch between the recruiter view and the story view. Home page only. */

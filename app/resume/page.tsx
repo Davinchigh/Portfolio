@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { Download } from "lucide-react"
-import { certifications, degree, languages, openSource, person, roles, socials, stack, work } from "@/lib/site"
+import { certifications, degree, languages, openSource, person, roles, socials, stack, work } from "@/content"
 
 export const metadata: Metadata = { title: "Resume | Benedict Frimpong Boateng" }
 

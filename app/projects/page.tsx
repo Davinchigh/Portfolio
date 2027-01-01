@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { CaseStudy } from "@/components/home/work"
 import { Designs, Ventures } from "@/components/home/more-sections"
-import { work } from "@/lib/site"
+import { work } from "@/content"
 
 export const metadata: Metadata = { title: "Projects | Benedict Frimpong Boateng" }
 

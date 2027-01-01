@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react"
 import { HandNote } from "@/components/site/hand-note"
 import { Tilt } from "@/components/site/motion"
 import { Section } from "@/components/site/section"
-import { builds } from "@/lib/site"
+import { builds } from "@/content"
 
 /** Letters, spaces, dots and hyphens only, same rule the apps use. */
 const clean = (v: string) =>

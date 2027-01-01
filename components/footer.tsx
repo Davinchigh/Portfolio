@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { Clock } from "@/components/site/clock"
 import { SignOff } from "@/components/site/sign-off"
-import { person, socials } from "@/lib/site"
+import { person, socials } from "@/content"
 
 export default function Footer() {
   return (

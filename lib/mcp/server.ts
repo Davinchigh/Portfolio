@@ -5,7 +5,7 @@
  */
 import { corpus } from "@/lib/recall/corpus"
 import { buildIndex, search, type Index } from "@/lib/recall/search"
-import { certifications, degree, person, roles, socials, work } from "@/lib/site"
+import { certifications, degree, person, roles, socials, work } from "@/content"
 
 export const SERVER_INFO = { name: "bfb-portfolio", title: "Benedict Frimpong Boateng's portfolio", version: "1.0.0" }
 export const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"]

@@ -2,7 +2,7 @@ import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { ThemedShot } from "@/components/site/themed-shot"
 import { Tilt } from "@/components/site/motion"
-import type { Work as WorkItem } from "@/lib/site"
+import type { Work as WorkItem } from "@/content"
 
 /** One numbered case study: label, title, hook, then problem, role and outcome beside the screenshot. */
 export function CaseStudy({ item, index, headingLevel = "h3" }: { item: WorkItem; index: number; headingLevel?: "h2" | "h3" }) {

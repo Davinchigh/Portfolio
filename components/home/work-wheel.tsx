@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { ThemedShot } from "@/components/site/themed-shot"
-import type { Work as WorkItem } from "@/lib/site"
+import type { Work as WorkItem } from "@/content"
 
 const STEP = 44 // degrees between cards on the wheel
 

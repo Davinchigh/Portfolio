@@ -1,4 +1,4 @@
-import { builds, certifications, degree, designs, lessons, person, road, roles, stack, ventures, work } from "@/lib/site"
+import { builds, certifications, degree, designs, lessons, person, road, roles, stack, ventures, work } from "@/content"
 import type { Doc } from "./search"
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]

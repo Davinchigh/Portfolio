@@ -7,7 +7,7 @@ import { useTheme } from "next-themes"
 import { HandNote } from "@/components/site/hand-note"
 import { Glitch } from "@/components/site/glitch"
 import { Stop } from "@/components/site/route"
-import { useVisitor } from "@/lib/visitor"
+import { useVisitor } from "@/components/visitor"
 
 type Place = { city: string; country?: string; lat: number; lon: number; tempC?: number | null }
 type Here = { home: Place; visitor: Place | null }

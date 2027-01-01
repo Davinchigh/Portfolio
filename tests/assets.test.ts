@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
-import { degree, person, work, designs } from "../lib/site"
+import { degree, person, work, designs } from "../content"
 
 const missing = (files: (string | undefined)[]) =>
   files.filter((f): f is string => !!f).filter((f) => !existsSync(path.join(__dirname, "..", "public", f)))
