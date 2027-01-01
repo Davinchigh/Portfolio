@@ -27,8 +27,8 @@ export type Role = {
   id: string
   company: string
   role: string
-  start: string // YYYY or YYYY-MM
-  end: string | "present"
+  start?: string // YYYY or YYYY-MM
+  end?: string | "present"
   kind: "work" | "volunteer" | "leadership"
   logo?: string
   summary?: string
@@ -46,32 +46,37 @@ export const roles: Role[] = [
     kind: "work",
     summary: "National Service placement: built SAP training courses and simulations, beta-tested a learning platform and led the team.",
     bullets: [
-      "Beta-tested the AMBYLON Craft learning platform: ran manual test cases, logged defects and reported usability findings.",
-      "Built live software simulations of SAP Fiori transactions and end-to-end business processes in Assima: captured, post-edited and packaged them for courses.",
-      "Built e-learning courses in Articulate Rise 360 on Excel (a 12-module course with audio narration), mathematics and SAP.",
-      "Worked through SAP S/4HANA Cloud end-to-end processes in Fiori on the IEE2E programme with Brandenburg University of Applied Sciences.",
-      "As team lead, guided the team on prompt engineering with pointers and course materials, and ran timesheets and status reports on automated Excel trackers.",
+      "Beta tested the AMBYLON Craft platform: ran test cases, logged defects, reported usability issues.",
+      "Built live SAP Fiori simulations and end to end business process walkthroughs in Assima.",
+      "Built Rise 360 courses on Excel (12 modules with narration), mathematics and SAP.",
+      "Completed SAP S/4HANA Cloud end to end processes (IEE2E) with Brandenburg University.",
+      "Led the team on prompt engineering and ran automated Excel timesheets and status reports.",
     ],
   },
   {
     id: "nextgen",
     logo: "/logos/nextgen.png",
-    company: "NextGen Youth Movement",
-    role: "Facilitator, Teens Conference 2026",
-    start: "2026-08",
-    end: "2026-08",
+    company: "NextGen Youth Movement Teens Conference",
+    role: "Facilitator, AI and Coding Session",
+    start: "2026",
+    end: "2026",
     kind: "volunteer",
-    summary: "Volunteered to lead the AI and Coding session for teenagers.",
-    bullets: ["Received a Certificate of Appreciation from the Executive Director."],
+    summary: "Certificate of Appreciation",
   },
   {
     id: "rbf",
     logo: "/logos/rbf.png",
-    company: "Raising Beautiful Flowers (RBF)",
+    company: "Raising Beautiful Flowers",
     role: "Liaison",
     start: "2025-01",
     end: "2026-04",
     kind: "leadership",
+  },
+  {
+    id: "it-support",
+    company: "Church, family and friends",
+    role: "Volunteer IT Support",
+    kind: "volunteer",
   },
   {
     id: "nextit",
@@ -81,21 +86,20 @@ export const roles: Role[] = [
     start: "2025-05",
     end: "2025-08",
     kind: "work",
-    summary: "Helped Ideal Market, a supermarket, move online with the Odoo business suite, working under my supervisor's guidance.",
     bullets: [
-      "Helped set up an Odoo point-of-sale system for Ideal Market so customers could also buy online.",
-      "Photographed the shop's products and added them to the Odoo inventory.",
-      "Helped build websites for the business with the Odoo business suite.",
+      "Helped set up an Odoo point of sale for Ideal Market as the supermarket moved online.",
+      "Photographed products and added them to the Odoo inventory.",
+      "Helped build business websites with the Odoo suite.",
     ],
   },
   {
     id: "upwork",
     company: "Upwork",
-    role: "Freelancer",
-    start: "2023",
-    end: "2024",
+    role: "Freelance Web Developer",
+    start: "2023-01",
+    end: "2024-08",
     kind: "work",
-    summary: "Took on small client jobs while studying: website builds, design work and beta testing.",
+    bullets: ["Website builds, UI and design work, and beta testing for clients while studying."],
   },
   {
     id: "kng",
@@ -105,7 +109,7 @@ export const roles: Role[] = [
     start: "2023-10",
     end: "2023-11",
     kind: "work",
-    summary: "Trained in Java programming with a focus on object-oriented programming (OOP).",
+    bullets: ["Trained in Java with a focus on object oriented programming."],
   },
 ]
 
@@ -114,12 +118,13 @@ export const roles: Role[] = [
 export const degree = {
   school: "University of Ghana, Legon",
   detail: "BSc Statistics with Computer Science",
-  dates: "2022 to 2027 (expected)",
+  dates: "2022 – 2027",
   coursework: [
-    { area: "Computing", courses: "Programming; Data Structures and Algorithms I and II; Database Fundamentals; Computer Networks; Mobile Application Development; Human-Computer Interaction; Digital and Logic Systems Design" },
-    { area: "Statistics and data", courses: "Data Mining; Regression Analysis; Applied Time Series Analysis; Bayesian Statistics; Statistical Inference I and II; Multivariate Distributions; Design of Experiments; Sampling Theory and Survey Methods; Biostatistics" },
-    { area: "Mathematics", courses: "Calculus; Linear Algebra" },
-    { area: "Programming languages taught", courses: "Python, Java and C++" },
+    { area: "Computing", courses: "Programming, Data Structures and Algorithms I and II, Database Fundamentals, Computer Networks." },
+    { area: "Also", courses: "Mobile App Development, Human Computer Interaction, Digital and Logic Systems Design." },
+    { area: "Statistics", courses: "Data Mining, Regression, Applied Time Series, Bayesian Statistics, Statistical Inference I and II." },
+    { area: "Also", courses: "Multivariate Distributions, Design of Experiments, Sampling and Survey Methods, Biostatistics." },
+    { area: "Mathematics", courses: "Calculus, Linear Algebra. Languages taught: Python, Java, C++." },
   ],
 }
 
@@ -158,6 +163,20 @@ export const work: Work[] = [
     links: [{ label: "Visit the bakery", href: "https://cravebox-k.netlify.app" }],
   },
   {
+    slug: "lendloop",
+    org: "Personal project, neighborhood lending",
+    title: "LendLoop",
+    hook: "A neighborhood board where people list tools, borrow them for a set of dates, and follow each loan until it comes back.",
+    problem: "A drill or a ladder often sits unused next door, but a group chat hides what is free, who already asked, and whether the tool has come home.",
+    role: "Built it with Next.js, TypeScript, Clerk and Convex. Neighbors list tools, request a date range and track the loan. Visitors can see what is available, and the public query never returns who owns a tool. Convex calls self-hosted n8n through HMAC signed, idempotent webhooks, with an error workflow if a run fails.",
+    outcome: "The loan stays the source of truth even if a notification fails. Vitest covers the access rules, webhook signatures, idempotency and loan states. There is no public deployment yet, so the code is the way in.",
+    tags: ["Next.js", "TypeScript", "Clerk", "Convex", "n8n", "Docker Compose", "Vitest"],
+    image: "/images/lendloop.webp",
+    imageDark: "/images/lendloop-dark.webp",
+    imageAlt: "LendLoop public board: the line Borrow what you need, Lend what you don't, beside photos of a cordless drill, camp stove and stand mixer, with available tools listed below and no owner names shown",
+    links: [{ label: "Code", href: "https://github.com/Davinchigh/lendloop" }],
+  },
+  {
     slug: "shoptally",
     org: "Personal project, full stack",
     title: "ShopTally",
@@ -176,11 +195,11 @@ export const work: Work[] = [
     title: "OpsPilot",
     hook: "An AI operations desk for small businesses: it sorts messages, drafts replies and waits for a person to approve.",
     problem: "Small businesses answer the same customer questions all day, and an unchecked AI reply can invent a price or miss an allergy warning.",
-    role: "Built a Python pipeline that triages each message, finds the facts with BM25 search, drafts a reply with its sources and checks it for prompt injection, unsupported prices and sensitive topics. Model output is validated, with one repair attempt and a rules fallback, and phone numbers and emails are masked first.",
+    role: "Built a Python pipeline that triages each message, finds the facts with BM25 search, drafts a reply with its sources and checks it for prompt injection, unsupported prices and sensitive topics. Model output is validated, with one repair attempt and a rules fallback, and phone numbers and emails are masked first. The desk now sits in a matte charcoal dashboard with a left sidebar.",
     outcome: "Nothing is sent without approval. On 22 synthetic test cases, intent accuracy was 0.86 with rules and 0.91 with Gemini, but the model missed some messages that needed a person, so approval stays. Minimum scores are enforced in GitHub Actions. The public demo uses the rules engine only, with no AI model.",
     tags: ["Python", "Gemini API", "BM25", "Guardrails", "Evaluation", "MCP"],
     image: "/images/opspilot.webp",
-    imageAlt: "OpsPilot review desk: a customer asks if banana bread is nut free, with a drafted allergy reply, a warning that the message is flagged, reject and approve buttons, and a timeline of each step",
+    imageAlt: "OpsPilot charcoal dashboard with a left sidebar: six waiting messages, a flagged prompt-injection complaint, a holding draft reply, and the decision path on the right",
     links: [
       { label: "Try the demo", href: "https://opspilot-nu.vercel.app" },
       { label: "Code", href: "https://github.com/Davinchigh/opspilot" },
@@ -441,6 +460,7 @@ export const stack: { label: string; tools: Tool[] }[] = [
       { name: "Next.js", icon: "nextjs" },
       { name: "Tailwind CSS", icon: "tailwind" },
       { name: "Three.js", icon: "threejs" },
+      { name: "React Three Fiber", icon: "r3f" },
       { name: "Vite", icon: "vite" },
     ],
   },
@@ -449,11 +469,14 @@ export const stack: { label: string; tools: Tool[] }[] = [
     tools: [
       { name: "Node.js", icon: "nodejs" },
       { name: "FastAPI", icon: "fastapi" },
+      { name: "SQLAlchemy", icon: "sqlalchemy" },
       { name: "PostgreSQL", icon: "postgresql" },
       { name: "MySQL", icon: "mysql" },
       { name: "SQLite", icon: "sqlite" },
       { name: "Prisma", icon: "prisma" },
       { name: "Supabase", icon: "supabase" },
+      { name: "Convex", icon: "convex" },
+      { name: "Clerk", icon: "clerk" },
       { name: "Neon", icon: "neon" },
       { name: "Zod", icon: "zod" },
     ],
@@ -461,11 +484,13 @@ export const stack: { label: string; tools: Tool[] }[] = [
   {
     label: "Testing and shipping",
     tools: [
+      { name: "pytest", icon: "pytest" },
       { name: "Vitest", icon: "vitest" },
       { name: "Git", icon: "git" },
       { name: "GitHub", icon: "github" },
       { name: "GitHub Actions", icon: "githubactions" },
       { name: "Docker", icon: "docker" },
+      { name: "Sentry", icon: "sentry" },
       { name: "Vercel", icon: "vercel" },
       { name: "Netlify", icon: "netlify" },
       { name: "Railway", icon: "railway" },
@@ -499,6 +524,23 @@ export const stack: { label: string; tools: Tool[] }[] = [
     ],
   },
 ]
+
+// ---------- Open source, languages ----------
+
+export const openSource = [
+  {
+    repo: "cookiedebug/bestnailnurse",
+    detail: "PR #1 (merged Dec 2026): fixed production login on Railway with Next.js rewrites.",
+    href: "https://github.com/cookiedebug/bestnailnurse/pull/1",
+  },
+  {
+    repo: "alok-108/phantom",
+    detail: "PR #155 (merged Oct 2026): added a regression test for a subprocess OSError.",
+    href: "https://github.com/alok-108/phantom/pull/155",
+  },
+]
+
+export const languages = "English (fluent) | German (A1 and A2 certificates)"
 
 // ---------- Certifications ----------
 

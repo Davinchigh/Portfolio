@@ -99,7 +99,7 @@ export const TOOLS: Tool[] = [
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     run: () => ({
       education: degree,
-      roles: roles.map((r) => ({ company: r.company, role: r.role, kind: r.kind, start: r.start, end: r.end, summary: r.summary ?? null, highlights: r.bullets ?? [] })),
+      roles: roles.map((r) => ({ company: r.company, role: r.role, kind: r.kind, start: r.start ?? null, end: r.end ?? null, summary: r.summary ?? null, highlights: r.bullets ?? [] })),
     }),
   },
   {
