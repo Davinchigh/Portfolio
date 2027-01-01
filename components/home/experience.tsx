@@ -15,7 +15,9 @@ function label(value: string) {
   return `${MONTHS[Number(m) - 1]} ${y}`
 }
 function range(r: Role) {
-  return r.start === r.end ? label(r.start) : `${label(r.start)} to ${label(r.end)}`
+  if (!r.start) return ""
+  if (!r.end || r.start === r.end) return label(r.start)
+  return `${label(r.start)} to ${label(r.end)}`
 }
 /** Year as a decimal: 2025-11 → 2025.83. Bare years cover the whole year. */
 function decimal(value: string, isEnd = false) {
@@ -27,7 +29,8 @@ function decimal(value: string, isEnd = false) {
   if (!m) return y + (isEnd ? 1 : 0)
   return y + (m - 1 + (isEnd ? 1 : 0)) / 12
 }
-const sorted = [...roles].sort((a, b) => decimal(b.start) - decimal(a.start))
+const dated = roles.filter((r): r is Role & { start: string; end: string } => Boolean(r.start && r.end))
+const sorted = [...roles].sort((a, b) => decimal(b.start ?? "0000") - decimal(a.start ?? "0000"))
 
 function Initials({ company, current, logo }: { company: string; current?: boolean; logo?: string }) {
   const text = company
@@ -64,10 +67,10 @@ function ListView() {
             <span className="min-w-0 flex-1 pt-0.5">
               <span className="block font-medium">{r.company}</span>
               <span className="mt-0.5 block text-sm text-muted-foreground">{r.role}</span>
-              <span className="meta mt-1 block sm:hidden">{range(r)}</span>
+              {range(r) && <span className="meta mt-1 block sm:hidden">{range(r)}</span>}
             </span>
             <span className="meta flex items-center gap-2 whitespace-nowrap pt-1">
-              <span className="hidden sm:inline">{range(r)}</span>
+              {range(r) && <span className="hidden sm:inline">{range(r)}</span>}
               {hasDetails ? (
                 <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
               ) : (
@@ -123,20 +126,23 @@ function TimelineView() {
   const [active, setActive] = useState<string>("coderaccoon")
   const [hovered, setHovered] = useState<string | null>(null)
   const { first, last, years } = useMemo(() => {
-    const first = Math.floor(Math.min(...roles.map((r) => decimal(r.start))))
-    const last = Math.ceil(Math.max(...roles.map((r) => decimal(r.end, true))))
+    const first = Math.floor(Math.min(...dated.map((r) => decimal(r.start))))
+    const last = Math.ceil(Math.max(...dated.map((r) => decimal(r.end, true))))
     return { first, last, years: Array.from({ length: last - first }, (_, i) => first + i) }
   }, [])
   const span = last - first
   const pct = (v: number) => ((v - first) / span) * 100
   const shownId = hovered ?? active
   const chosen = roles.find((r) => r.id === shownId)
-  const bounds = (r: Role) => {
+  const bounds = (r: Role & { start: string; end: string }) => {
     const left = pct(decimal(r.start))
     return { left, width: Math.max(pct(decimal(r.end, true)) - left, 7) }
   }
   const lastBand = useRef<{ left: number; width: number } | null>(null)
-  if (hovered) lastBand.current = bounds(roles.find((r) => r.id === hovered)!)
+  if (hovered) {
+    const hoveredRole = dated.find((r) => r.id === hovered)
+    if (hoveredRole) lastBand.current = bounds(hoveredRole)
+  }
   const band = lastBand.current
 
   return (
@@ -162,7 +168,7 @@ function TimelineView() {
               } ${band ? "" : "hidden"}`}
               style={band ? { left: `${band.left}%`, width: `${band.width}%` } : undefined}
             />
-            {[...sorted].reverse().map((r) => {
+            {[...dated].sort((a, b) => decimal(a.start) - decimal(b.start)).map((r) => {
               const { left, width } = bounds(r)
               const isActive = r.id === active
               const isHovered = r.id === hovered
@@ -236,7 +242,7 @@ function TimelineView() {
             <div>
               <p className="font-medium">{chosen.company}</p>
               <p className="text-sm text-muted-foreground">{chosen.role}</p>
-              <p className="meta mt-1">{range(chosen)}</p>
+              {range(chosen) && <p className="meta mt-1">{range(chosen)}</p>}
             </div>
           </div>
           {chosen.summary && <p className="mt-3 text-sm text-muted-foreground">{chosen.summary}</p>}

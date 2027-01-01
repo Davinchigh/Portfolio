@@ -12,7 +12,7 @@ export const QUESTIONS: { question: string; expect: string[] }[] = [
   { question: "where did he learn Java?", expect: ["role:kng"] },
   { question: "has he worked with Odoo?", expect: ["role:nextit"] },
   { question: "any freelance work?", expect: ["role:upwork"] },
-  { question: "what volunteering has he done?", expect: ["role:rbf", "role:nextgen"] },
+  { question: "what volunteering has he done?", expect: ["role:rbf", "role:nextgen", "role:it-support"] },
   { question: "how can I contact him?", expect: ["contact"] },
   { question: "is he available for hire?", expect: ["contact", "about"] },
   { question: "what is ShopTally?", expect: ["work:shoptally"] },

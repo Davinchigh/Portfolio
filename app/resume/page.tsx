@@ -1,15 +1,20 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { Download } from "lucide-react"
-import { certifications, degree, person, roles, socials, stack, work } from "@/lib/site"
+import { certifications, degree, languages, openSource, person, roles, socials, stack, work } from "@/lib/site"
 
 export const metadata: Metadata = { title: "Resume | Benedict Frimpong Boateng" }
 
-const RESUME_PROJECTS = ["cravebox", "opspilot", "shoptally", "studyflow", "ai-test-case-generator"]
+const RESUME_PROJECTS = ["lendloop", "shoptally", "opspilot", "cravebox", "studyflow", "ai-test-case-generator", "bfb-mcp"]
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"]
 const label = (v: string) => (v === "present" || /^\d{4}$/.test(v) ? v : `${MONTHS[Number(v.split("-")[1]) - 1]} ${v.split("-")[0]}`)
-const sortKey = (v: string) => (v === "present" ? "9999" : v)
+const sortKey = (v?: string) => (!v ? "0000" : v === "present" ? "9999" : v)
+const datesOf = (start?: string, end?: string) => {
+  if (!start) return undefined
+  if (!end || start === end) return label(start)
+  return `${label(start)} to ${label(end)}`
+}
 
 const education = [
   { title: degree.school, detail: degree.detail, dates: degree.dates, coursework: degree.coursework },
@@ -69,7 +74,7 @@ export default function ResumePage() {
         <Block id="r-experience" title="Experience">
           <ul>
             {ordered.filter((r) => r.kind === "work").map((r) => (
-              <Row key={r.id} title={r.company} sub={r.role} dates={r.start === r.end ? label(r.start) : `${label(r.start)} to ${label(r.end)}`}>
+              <Row key={r.id} title={r.company} sub={r.role} dates={datesOf(r.start, r.end)}>
                 {(r.summary || r.bullets) && (
                   <>
                     {r.summary && <p>{r.summary}</p>}
@@ -115,7 +120,7 @@ export default function ResumePage() {
         <Block id="r-volunteer" title="Volunteering and leadership">
           <ul>
             {ordered.filter((r) => r.kind !== "work").map((r) => (
-              <Row key={r.id} title={r.company} sub={r.role} dates={r.start === r.end ? label(r.start) : `${label(r.start)} to ${label(r.end)}`}>
+              <Row key={r.id} title={r.company} sub={r.role} dates={datesOf(r.start, r.end)}>
                 {(r.summary || r.bullets) && (
                   <>
                     {r.summary && <p>{r.summary}</p>}
@@ -142,10 +147,10 @@ export default function ResumePage() {
           <ul>
             {education.map((e) => (
               <Row key={e.title} title={e.title} sub={e.detail} dates={e.dates}>
-                {"Coursework" in e && e.coursework && (
+                {"coursework" in e && e.coursework && (
                   <dl className="space-y-2">
-                    {e.coursework.map((c) => (
-                      <div key={c.area}>
+                    {e.coursework.map((c, i) => (
+                      <div key={`${c.area}-${i}`}>
                         <dt className="font-medium text-foreground">{c.area}</dt>
                         <dd>{c.courses}</dd>
                       </div>
@@ -172,12 +177,30 @@ export default function ResumePage() {
           </p>
         </Block>
 
+        <Block id="r-opensource" title="Open source">
+          <ul>
+            {openSource.map((item) => (
+              <Row key={item.href} title={item.repo} sub={item.detail}>
+                <p className="mt-2">
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center font-medium">
+                    View the pull request
+                  </a>
+                </p>
+              </Row>
+            ))}
+          </ul>
+        </Block>
+
         <Block id="r-certs" title="Certifications">
           <ul>
             {certifications.map((c) => (
               <Row key={c.issuer} title={c.issuer} sub={c.items.join(", ")} dates={c.year} />
             ))}
           </ul>
+        </Block>
+
+        <Block id="r-languages" title="Languages">
+          <p className="text-sm leading-relaxed text-muted-foreground">{languages}</p>
         </Block>
       </div>
     </main>

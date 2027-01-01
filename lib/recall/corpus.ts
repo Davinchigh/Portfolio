@@ -1,4 +1,4 @@
-import { builds, certifications, designs, lessons, person, road, roles, stack, ventures, work } from "@/lib/site"
+import { builds, certifications, degree, designs, lessons, person, road, roles, stack, ventures, work } from "@/lib/site"
 import type { Doc } from "./search"
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -34,7 +34,7 @@ export function corpus(): Doc[] {
     id: "road",
     kind: "education and the road so far",
     title: "Education and the road so far",
-    text: `Benedict is completing a BSc in Statistics with Computer Science at the University of Ghana, Legon (2022 to 2027, expected). ${road.map((r) => `${r.year}, ${r.place}: ${r.line}.`).join(" ")}`,
+    text: `Benedict is completing a BSc in Statistics with Computer Science at the University of Ghana, Legon (${degree.dates}). ${road.map((r) => `${r.year}, ${r.place}: ${r.line}.`).join(" ")}`,
     href: "/",
   })
 
@@ -43,7 +43,7 @@ export function corpus(): Doc[] {
       id: `role:${r.id}`,
       kind: "experience",
       title: `${r.role} at ${r.company}`,
-      text: [`${r.role} at ${r.company}, ${r.start === r.end ? when(r.start) : `${when(r.start)} to ${when(r.end)}`}.`, r.summary, ...(r.bullets ?? [])]
+      text: [`${r.role} at ${r.company}${r.start ? `, ${r.start === r.end ? when(r.start) : `${when(r.start)} to ${when(r.end ?? r.start)}`}` : ""}.`, r.summary, ...(r.bullets ?? [])]
         .filter(Boolean)
         .join(" "),
       href: "/#experience",
