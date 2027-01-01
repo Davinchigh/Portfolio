@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * Recall demo: type a question and see ranked passages from this site.
+ */
+
 import Link from "next/link"
 import { useMemo, useState } from "react"
 import { ArrowRight, Search } from "lucide-react"
@@ -14,6 +18,7 @@ const SUGGESTIONS = [
   "How can I contact him?",
 ]
 
+/** Live Recall search box and results. */
 export function RecallDemo({ docs }: { docs: Doc[] }) {
   const index = useMemo(() => buildIndex(docs), [docs])
   const [query, setQuery] = useState(SUGGESTIONS[0])

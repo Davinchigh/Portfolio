@@ -1,11 +1,18 @@
+/**
+ * Live Flowline demo: pick a workflow, run it in the browser, and open each step to see what it did.
+ * Status marks and step output live in flowline/.
+ */
+
 "use client"
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { Check, Minus, Play, RotateCw, X } from "lucide-react"
-import { accuracy, type Prediction } from "@/lib/flowline/classifier"
+import { Play, RotateCw } from "lucide-react"
+import { accuracy } from "@/lib/flowline/classifier"
 import { HELD_OUT, SAMPLE_INVOICES, SAMPLE_MESSAGES } from "@/lib/flowline/data"
 import { order, runWorkflow, type RunEvent, type StepRecord, type StepStatus } from "@/lib/flowline/engine"
 import { classifierModel, invoiceIntake, supportTriage } from "@/lib/flowline/workflows"
+import { Output } from "./flowline/output"
+import { StatusDot } from "./flowline/status-dot"
 
 type Kind = "support" | "invoice"
 
@@ -14,68 +21,10 @@ const KINDS: { id: Kind; label: string; samples: { label: string; text: string }
   { id: "invoice", label: "Invoice intake", samples: SAMPLE_INVOICES, hint: "Edit the numbers and watch the check catch it" },
 ]
 
+/** Formats a duration for the run view. */
 const ms = (n: number) => (n < 1000 ? `${Math.round(n)} ms` : `${(n / 1000).toFixed(1)} s`)
 
-function StatusDot({ status }: { status: StepStatus }) {
-  const base = "relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-300"
-  if (status === "succeeded")
-    return (
-      <span className={`${base} border-route bg-route text-background`}>
-        <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
-      </span>
-    )
-  if (status === "failed")
-    return (
-      <span className={`${base} border-destructive bg-destructive text-destructive-foreground`}>
-        <X className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
-      </span>
-    )
-  if (status === "skipped")
-    return (
-      <span className={`${base} border-dashed border-input bg-background text-subtle`}>
-        <Minus className="h-3.5 w-3.5" aria-hidden="true" />
-      </span>
-    )
-  if (status === "running")
-    return (
-      <span className={`${base} border-route bg-background`}>
-        <span className="h-2 w-2 animate-pulse rounded-full bg-route motion-reduce:animate-none" />
-      </span>
-    )
-  return <span className={`${base} border-input bg-background`} />
-}
-
-/** A compact, readable view of what a step produced. */
-function Output({ id, value }: { id: string; value: unknown }) {
-  if (id === "classify") {
-    const p = value as Prediction
-    return (
-      <div className="space-y-2">
-        {p.scores.slice(0, 3).map((s) => (
-          <div key={s.label} className="flex items-center gap-3">
-            <span className="inline-block w-20 text-foreground first-letter:uppercase">{s.label}</span>
-            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-              <span className="block h-full rounded-full bg-route transition-[width] duration-700" style={{ width: `${Math.max(2, s.probability * 100)}%` }} />
-            </span>
-            <span className="w-10 text-right tabular-nums">{Math.round(s.probability * 100)}%</span>
-          </div>
-        ))}
-        {p.evidence.length > 0 && <p>Because of: {p.evidence.join(", ")}</p>}
-      </div>
-    )
-  }
-  if (id === "draft") {
-    const d = value as { to: string; body: string }
-    return (
-      <div>
-        <p>To: {d.to}</p>
-        <p className="mt-2 whitespace-pre-line font-sans text-sm leading-relaxed text-foreground">{d.body}</p>
-      </div>
-    )
-  }
-  return <pre className="whitespace-pre-wrap break-words">{JSON.stringify(value, null, 2)}</pre>
-}
-
+/** Live Flowline demo. */
 export function FlowlineDemo() {
   const [kind, setKind] = useState<Kind>("support")
   const [text, setText] = useState(SAMPLE_MESSAGES[0].text)

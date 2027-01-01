@@ -1,3 +1,7 @@
+/**
+ * Tool logos for the stack section, greyscale at rest and in brand colour on hover or focus.
+ */
+
 import type { IconType } from "react-icons"
 import { BsOpenai, BsTerminal } from "react-icons/bs"
 import { PiMicrosoftExcelLogo } from "react-icons/pi"
@@ -92,6 +96,7 @@ export const BRAND: Record<string, string> = {
   livekit: "fg", v0: "fg", copilot: "fg", perplexity: "#20808D",
   sap: "#1D8DE0", rise: "#E8682B", figma: "#A259FF", excel: "#107C41", odoo: "#714B67",
 }
+/** Brand colour for a tool, or the theme foreground when the mark is black or white. */
 export const brandColor = (icon: string) => (BRAND[icon] && BRAND[icon] !== "fg" ? BRAND[icon] : "hsl(var(--foreground))")
 
 /** Gradient definitions, rendered once on the page so gradient marks can use them. */

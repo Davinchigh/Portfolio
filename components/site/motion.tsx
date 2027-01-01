@@ -1,7 +1,12 @@
 "use client"
 
+/**
+ * Scroll reveal, pointer tilt, and view-transition helper.
+ */
+
 import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode } from "react"
 
+/** True when the visitor asked for less motion. */
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 /**

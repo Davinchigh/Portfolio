@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * Decodes section labels into place the first time they scroll into view.
+ */
+
 import { useEffect } from "react"
 
 const GLYPHS = "abcdefghijklmnopqrstuvwxyz0123456789/<>_-+*"

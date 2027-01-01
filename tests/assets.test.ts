@@ -1,8 +1,13 @@
+/**
+ * Asset tests: every image and the CV that content points at must exist under public/.
+ */
+
 import { existsSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
-import { degree, person, work, designs } from "../lib/site"
+import { degree, person, work, designs } from "../content"
 
+/** Paths from content that are not on disk under public/. */
 const missing = (files: (string | undefined)[]) =>
   files.filter((f): f is string => !!f).filter((f) => !existsSync(path.join(__dirname, "..", "public", f)))
 

@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * Footer sign-off: Let's build, rising letter by letter.
+ */
+
 import { useEffect, useRef, type CSSProperties } from "react"
 import { LogoMark } from "@/components/site/logo"
 

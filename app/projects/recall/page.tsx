@@ -1,3 +1,7 @@
+/**
+ * Recall project page: live search and the evaluation score, recomputed on every build.
+ */
+
 import type { Metadata } from "next"
 import { Notes, ProjectPage } from "@/components/projects/project-page"
 import { RecallDemo } from "@/components/projects/recall-demo"
@@ -9,6 +13,7 @@ export const metadata: Metadata = {
   description: "Ask this portfolio a question and get the passage that answers it. A BM25 search engine built from scratch, with its evaluation score shown live.",
 }
 
+/** Recall project page, including the build-time evaluation score. */
 export default function RecallPage() {
   const docs = corpus()
   // Scored at build time against the same code the page runs, so the numbers below cannot drift.

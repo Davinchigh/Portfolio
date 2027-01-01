@@ -1,8 +1,13 @@
 "use client"
 
+/**
+ * Scrolls to the top on route change, unless the URL has a hash.
+ */
+
 import { useEffect } from "react"
 import { usePathname } from "next/navigation"
 
+/** Resets scroll on navigation when there is no hash. */
 export default function ScrollToTop() {
   const pathname = usePathname()
 

@@ -1,3 +1,7 @@
+/**
+ * 404 page. Offers three ways back onto the site.
+ */
+
 import type { Metadata } from "next"
 import Link from "next/link"
 

@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * Logo mark, handwritten signature and the bfb wordmark.
+ */
+
 import type React from "react"
 import { useEffect, useRef, useState } from "react"
 import { MARK_B, SIGNATURE } from "@/lib/logo-paths"

@@ -1,8 +1,13 @@
+/**
+ * Site footer: Accra clock, social links, privacy, and the sign-off.
+ */
+
 import Link from "next/link"
 import { Clock } from "@/components/site/clock"
 import { SignOff } from "@/components/site/sign-off"
-import { person, socials } from "@/lib/site"
+import { person, socials } from "@/content"
 
+/** Site footer. */
 export default function Footer() {
   return (
     <footer className="overflow-hidden border-t">

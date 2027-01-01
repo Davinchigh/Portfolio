@@ -1,3 +1,7 @@
+/**
+ * Flowline tests: engine order, retries, skips, the classifier, extractors and both workflows.
+ */
+
 import { describe, expect, it } from "vitest"
 import { accuracy, predict, train } from "../lib/flowline/classifier"
 import { HELD_OUT, SAMPLE_INVOICES, SAMPLE_MESSAGES, TRAINING } from "../lib/flowline/data"

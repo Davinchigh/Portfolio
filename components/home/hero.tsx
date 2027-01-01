@@ -1,13 +1,18 @@
 "use client"
 
+/**
+ * Home page hero. Unknown visitors choose a path; recruiters see proof; explorers see the road.
+ */
+
 import { ArrowDown, ArrowUpRight, Download } from "lucide-react"
 import { Clock } from "@/components/site/clock"
 import { HeroDeck } from "@/components/home/hero-deck"
 import { HandNote } from "@/components/site/hand-note"
 import { Stop } from "@/components/site/route"
-import { coreSkills, person, proof, road } from "@/lib/site"
-import { useVisitor } from "@/lib/visitor"
+import { coreSkills, person, proof, road } from "@/content"
+import { useVisitor } from "@/components/visitor"
 
+/** Availability line with a live dot. */
 function Status() {
   return (
     <p className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -58,6 +63,7 @@ function Fork() {
   )
 }
 
+/** Text button that switches recruiter and explorer views. */
 function Switch({ to, children }: { to: "recruiter" | "explorer"; children: React.ReactNode }) {
   const { setMode } = useVisitor()
   return (
@@ -67,6 +73,7 @@ function Switch({ to, children }: { to: "recruiter" | "explorer"; children: Reac
   )
 }
 
+/** Home page hero, including the path choice for a first visit. */
 export function Hero() {
   const { mode, company } = useVisitor()
 

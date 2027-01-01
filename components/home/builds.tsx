@@ -1,11 +1,15 @@
 "use client"
 
+/**
+ * Home page builds: three learning apps a visitor can open, optionally with a name.
+ */
+
 import { useId, useState } from "react"
 import { ArrowUpRight } from "lucide-react"
 import { HandNote } from "@/components/site/hand-note"
 import { Tilt } from "@/components/site/motion"
 import { Section } from "@/components/site/section"
-import { builds } from "@/lib/site"
+import { builds } from "@/content"
 
 /** Letters, spaces, dots and hyphens only, same rule the apps use. */
 const clean = (v: string) =>
@@ -15,6 +19,7 @@ const clean = (v: string) =>
     .trim()
     .slice(0, 30)
 
+/** One build: preview, copy, and an optional name before opening the app. */
 function BuildCard({ build, index }: { build: (typeof builds)[number]; index: number }) {
   const [open, setOpen] = useState(false)
   const [name, setName] = useState("")
@@ -97,6 +102,7 @@ function BuildCard({ build, index }: { build: (typeof builds)[number]; index: nu
   )
 }
 
+/** Builds section on the home page. */
 export function Builds() {
   return (
     <Section

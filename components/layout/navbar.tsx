@@ -1,11 +1,15 @@
 "use client"
 
+/**
+ * Site navbar: wordmark, page links, view switch on the home page, theme toggle and the mobile menu.
+ */
+
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { useVisitor } from "@/lib/visitor"
+import { ThemeToggle } from "@/components/layout/theme-toggle"
+import { useVisitor } from "@/components/visitor"
 import { Wordmark } from "@/components/site/logo"
 
 /** Switch between the recruiter view and the story view. Home page only. */
@@ -49,6 +53,7 @@ const links = [
   { label: "Contact", href: "/#contact" },
 ]
 
+/** Site navbar. */
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)

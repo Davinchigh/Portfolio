@@ -1,5 +1,9 @@
 "use client"
 
+/**
+ * Decorative 3D stack of project screens beside the hero. Hidden from assistive tech.
+ */
+
 import { useEffect, useRef, type CSSProperties } from "react"
 import { useTheme } from "next-themes"
 
@@ -13,6 +17,7 @@ const cards = [
   { light: "/images/studyflow.webp", dark: "/images/studyflow-dark.webp", x: "7%", y: "196px", z: "90px", fanX: "-18px", fanY: "16px", delay: "0s", enter: "400ms" },
 ]
 
+/** Decorative stack of project screens that leans toward the pointer. */
 export function HeroDeck({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const { resolvedTheme } = useTheme()

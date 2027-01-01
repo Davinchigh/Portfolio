@@ -1,3 +1,7 @@
+/**
+ * Flowline project page: the live demo and a short note on how the engine works.
+ */
+
 import type { Metadata } from "next"
 import { FlowlineDemo } from "@/components/projects/flowline-demo"
 import { Notes, ProjectPage } from "@/components/projects/project-page"
@@ -7,6 +11,7 @@ export const metadata: Metadata = {
   description: "A small TypeScript workflow engine with retries, parallel steps and a live run view. Triage a support message or an invoice in your browser.",
 }
 
+/** Flowline project page. */
 export default function FlowlinePage() {
   return (
     <ProjectPage

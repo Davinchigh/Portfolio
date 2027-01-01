@@ -1,7 +1,12 @@
 "use client"
 
+/**
+ * Heading text that shorts out now and then. Plain text with reduced motion.
+ */
+
 import { useEffect, useRef } from "react"
 
+/** True when the visitor asked for less motion. */
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 /** A jagged line from left to right, like an arc of current. */

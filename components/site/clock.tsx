@@ -1,7 +1,11 @@
 "use client"
 
+/**
+ * Live Accra clock used in the hero and footer.
+ */
+
 import { useEffect, useState } from "react"
-import { person } from "@/lib/site"
+import { person } from "@/content"
 
 /** Live local time in Accra, updated each minute. Renders a placeholder until mounted to avoid hydration mismatch. */
 export function Clock({ className = "" }: { className?: string }) {

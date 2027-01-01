@@ -1,7 +1,12 @@
-import { builds, certifications, degree, designs, lessons, person, road, roles, stack, ventures, work } from "@/lib/site"
+/**
+ * Turns site content into the passages Recall indexes. Built from the same data the pages render.
+ */
+
+import { builds, certifications, degree, designs, lessons, person, road, roles, stack, ventures, work } from "@/content"
 import type { Doc } from "./search"
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+/** Turns YYYY or YYYY-MM into a full month label for search passages. */
 const when = (value: string) => {
   if (value === "present" || /^\d{4}$/.test(value)) return value
   const [y, m] = value.split("-")

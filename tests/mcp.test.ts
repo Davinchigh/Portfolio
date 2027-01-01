@@ -1,7 +1,12 @@
+/**
+ * MCP server tests: protocol negotiation, tool list, search, project lookup and JSON-RPC errors.
+ */
+
 import { describe, expect, it } from "vitest"
 import { handle, PROTOCOL_VERSIONS, TOOLS } from "@/lib/mcp/server"
 
 const ORIGIN = "https://example.test"
+/** Calls one MCP tool and returns the JSON-RPC result. */
 const call = (name: string, args: Record<string, unknown> = {}) =>
   handle({ jsonrpc: "2.0", id: 7, method: "tools/call", params: { name, arguments: args } }, ORIGIN) as {
     result: { isError: boolean; structuredContent: Record<string, unknown>; content: { text: string }[] }

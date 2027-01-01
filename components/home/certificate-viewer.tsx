@@ -1,8 +1,12 @@
 "use client"
 
+/**
+ * Opens a certificate in a dialog, with PDF and verify links when they exist.
+ */
+
 import { useRef } from "react"
 import { ArrowUpRight, Award, Download, X } from "lucide-react"
-import type { CertificateDoc } from "@/lib/site"
+import type { CertificateDoc } from "@/content"
 
 /** A thumbnail button that opens the full certificate in a modal dialog (Esc or the close button shuts it). */
 export function CertificateViewer({ doc, issuer }: { doc: CertificateDoc; issuer: string }) {
