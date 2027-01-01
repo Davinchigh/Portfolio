@@ -183,7 +183,7 @@ export default function CovidPage() {
         </div>
         <p className="mt-10 max-w-2xl text-sm leading-relaxed text-subtle">
           Data: WHO COVID-19 Dashboard, weeks ending {weekLabel(0)} to {weekLabel(covid.weekly.length - 1)}, downloaded 2 December 2026. I rebuilt the pipeline in December
-          2026 with help from AI coding assistants, and this page shows its results at commit{" "}
+          2026, and this page shows its results at commit{" "}
           <a className="link" href={`${REPO}/tree/${covid.commit}`} target="_blank" rel="noopener noreferrer">
             {covid.commit.slice(0, 7)}
           </a>

@@ -11,7 +11,7 @@ import { ventures } from "@/content"
 /** Cards for work started on the side. */
 export function Ventures() {
   return (
-    <Section id="started" eyebrow="Side projects" title="Projects I've built on the side" intro="Built on my own time, mostly with Claude Code. Amber means still in progress.">
+    <Section id="started" eyebrow="Side projects" title="Projects I've built on the side" intro="Built on my own time. Amber means still in progress.">
       <ul className="stagger grid gap-5 md:grid-cols-3">
         {ventures.map((v) => {
           const active = v.status === "in progress"
